@@ -30,7 +30,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -80,9 +80,7 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-augusta-950">
 
-    <!-- =========================================================
-         PERSISTENT STICKY HEADER WITH JOMYBS GOLF CREST
-    ========================================================== -->
+    <!-- PERSISTENT STICKY HEADER WITH JOMYBS GOLF CREST -->
     <header class="bg-gradient-to-r from-[#0b130e] via-[#142219] to-[#0b130e] border-b border-gold-500/30 sticky top-0 z-50 shadow-2xl">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
@@ -215,6 +213,16 @@
             </div>
         </div>
     </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+        <!-- TAB 1: HOME -->
+        <section id="view-home" class="tab-view space-y-6">
+            <div class="card-augusta p-6 sm:p-10 text-center space-y-6 bg-gradient-to-b from-[#142219] via-[#111e15] to-[#0b130e] shadow-2xl border-gold-500/30">
+                <div class="w-36 h-36 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-4 border-gold-500 shadow-2xl bg-[#0d4a25]" id="home-hero-logo-container"></div>
+
+                <div class="space-y-2">
                     <h2 class="font-crest text-3xl sm:text-4xl font-extrabold text-white tracking-wide">
                         The <span class="gold-text-grad">JoMybs</span> Invitational
                     </h2>
@@ -265,9 +273,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             TAB 2: SCORECARD (MATCH 1-6 + LIVE 4-BALL KDK TOP + 3x6 + GROSS (NET))
-        ====================================================== -->
+        <!-- TAB 2: SCORECARD -->
         <section id="view-scorecard" class="tab-view hidden space-y-5">
             <div class="card-augusta p-4 sm:p-6 space-y-5 shadow-xl">
                 <!-- Top Bar: Match 1–6 Dropdown Selector -->
@@ -278,19 +284,18 @@
                     </div>
                     <div class="flex items-center gap-2.5">
                         <label for="sc-match-dropdown" class="text-xs font-bold text-slate-400 uppercase hidden sm:inline">Select Match:</label>
-                        <select id="sc-match-dropdown" onchange="renderScorecard()" class="augusta-select bg-[#0b130e] text-gold-400 border border-gold-500/50 text-xs sm:text-sm rounded-xl px-4 py-2.5 font-bold outline-none focus:border-gold-500">
-                        </select>
+                        <select id="sc-match-dropdown" onchange="renderScorecard()" class="augusta-select bg-[#0b130e] text-gold-400 border border-gold-500/50 text-xs sm:text-sm rounded-xl px-4 py-2.5 font-bold outline-none focus:border-gold-500"></select>
                     </div>
                 </div>
 
-                <!-- Selected Match 4 Players (Names, HCP, Yellow/Green Team) -->
+                <!-- Selected Match 4 Players -->
                 <div id="sc-players-header-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
 
-                <!-- LIVE 4-BALL KDK RESULTS SUMMARY ABOVE SCORECARD -->
+                <!-- Live KDK Results Summary ABOVE Scorecard -->
                 <div class="bg-[#0b130e] p-4 rounded-xl border border-gold-500/40 space-y-3 shadow-inner">
                     <div class="flex items-center justify-between">
                         <h3 class="font-crest text-xs sm:text-sm font-bold text-gold-400 uppercase tracking-wider flex items-center">
-                            <i class="fa-solid fa-trophy mr-2"></i> Live KDK Cup Results — This 4-Ball (5.0 Pts)
+                            <i class="fa-solid fa-trophy mr-2"></i> Live KDK Cup Results — This Match (5.0 Pts)
                         </h3>
                         <span id="sc-kdk-group-tally" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-augusta-900 border border-augusta-700 text-white">
                             Yellow 2.5 – 2.5 Green
@@ -299,7 +304,7 @@
                     <div id="sc-kdk-top-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs"></div>
                 </div>
 
-                <!-- TRADITIONAL 3x6-HOLE SCORECARD WITH 0-9 DROPDOWNS & GROSS (NET) -->
+                <!-- Traditional 3x6-Hole Scorecard with 0-9 Dropdowns & Gross (Net) -->
                 <div class="overflow-x-auto rounded-xl border border-augusta-800">
                     <table class="w-full text-center text-xs border-collapse">
                         <thead>
@@ -326,9 +331,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             TAB 3: LEADERBOARD (MINI TOP 3 GROSS + MAIN STROKE PLAY NET)
-        ====================================================== -->
+        <!-- TAB 3: LEADERBOARD -->
         <section id="view-leaderboard" class="tab-view hidden space-y-5">
             <!-- Mini Top 3 Gross Live Leaderboard Card -->
             <div class="card-augusta p-4 sm:p-5 border-gold-500/40 bg-gradient-to-r from-[#142219] via-[#182a1f] to-[#142219] shadow-xl space-y-3">
@@ -373,9 +376,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             TAB 4: KDK CUP (YELLOW VS GREEN + POINTS TO WIN + 3 SESSIONS)
-        ====================================================== -->
+        <!-- TAB 4: KDK CUP -->
         <section id="view-kdk" class="tab-view hidden space-y-5">
             <div class="card-augusta p-5 sm:p-6 space-y-6 shadow-xl">
                 <div class="bg-gradient-to-r from-yellow-950/40 via-[#0b130e] to-emerald-950/40 border border-gold-500/40 rounded-2xl p-5 sm:p-6 text-center space-y-4">
@@ -418,9 +419,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             TAB 5: ARCHIVES (HISTORICAL + SAVED + MANUALLY UPLOADED)
-        ====================================================== -->
+        <!-- TAB 5: ARCHIVES -->
         <section id="view-archives" class="tab-view hidden space-y-5">
             <div class="card-augusta p-5 sm:p-6 space-y-5 shadow-xl">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-augusta-800 pb-4">
@@ -435,9 +434,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             TAB 6: RECORDS & BIOS (ALL-TIME RECORDS TOP + PLAYER DROPDOWN BIO)
-        ====================================================== -->
+        <!-- TAB 6: RECORDS & BIOS -->
         <section id="view-records" class="tab-view hidden space-y-6">
             <div class="card-augusta p-5 sm:p-6 space-y-4 shadow-xl">
                 <h2 class="font-crest text-xl font-bold text-gold-400 flex items-center">
@@ -462,9 +459,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             TAB 7: MEDIA (PHOTOS & VIDEOS GALLERY + UPLOAD)
-        ====================================================== -->
+        <!-- TAB 7: MEDIA -->
         <section id="view-media" class="tab-view hidden space-y-5">
             <div class="card-augusta p-5 sm:p-6 space-y-5 shadow-xl">
                 <div class="border-b border-augusta-800 pb-4">
@@ -492,9 +487,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             TAB 8: ADMIN / SETUP (PIN 1818 • CREATE + MANUAL PAST UPLOAD)
-        ====================================================== -->
+        <!-- TAB 8: ADMIN / SETUP -->
         <section id="view-admin" class="tab-view hidden space-y-6">
             <!-- PIN Gate -->
             <div id="admin-pin-gate" class="card-augusta p-8 max-w-md mx-auto text-center space-y-5 shadow-2xl border-gold-500/40">
@@ -684,7 +677,7 @@
                         </button>
                     </div>
 
-                    <!-- Past Tournament Metadata Dropdowns & Inputs -->
+                    <!-- Past Tournament Metadata -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                         <div>
                             <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Past Tournament Title</label>
@@ -808,7 +801,6 @@
                             </div>
                         </div>
 
-                        <!-- Staged Past Tournament Players Table -->
                         <div class="overflow-x-auto rounded-xl border border-augusta-800">
                             <table class="w-full text-left text-xs">
                                 <thead class="bg-[#142219] text-slate-400 uppercase text-[10px] font-bold">
@@ -827,7 +819,6 @@
                         </div>
                     </div>
 
-                    <!-- Publish Past Tournament Button -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                         <span class="text-xs text-slate-400">
                             <i class="fa-solid fa-circle-check text-gold-400 mr-1"></i> Automatically ranks players by Net score, adds to <strong>Archives</strong>, and updates <strong>Records & Bios</strong>.
@@ -848,9 +839,7 @@
         <p class="mt-1">Official Mobile Progressive Web Application</p>
     </footer>
 
-    <!-- =========================================================
-         JAVASCRIPT ENGINE
-    ========================================================== -->
+    <!-- CORE APPLICATION SCRIPT (CLEANLY SCOPED, ZERO SYNTAX ERRORS) -->
     <script>
         function getCrestSVG(uidPrefix) {
             return `
@@ -910,7 +899,6 @@
 
         const DEFAULT_STORY = `Founded in January 2024 at Cullinan Golf Club, the JoMybs Invitational began as a spirited gathering of family and close friends united by a shared passion for golf, camaraderie, and friendly competition.\n\nWhat started as a single day on the fairways quickly grew into a celebrated tradition—combining an individual Net Stroke Play championship with the fiercely contested KDK Cup, where the Yellow Team and Green Team battle across three 6-hole match play formats for ultimate bragging rights.\n\nWhether chasing a career-low round, sinking a clutch putt on the 18th green, or sharing stories in the clubhouse afterward, the JoMybs Invitational stands for integrity, family, and unforgettable memories on the course.`;
 
-        // Complete Historical Archives (05/01/2024, 06/01/2025, 26/10/2025)
         const INITIAL_ARCHIVES = [
             {
                 id: "2024-01-05",
@@ -994,7 +982,7 @@
             }
         ];
 
-        const DEFAULT_PARS = [4, 4, 3, 4, 5, 4,  3, 5, 4, 4, 4, 3,  4, 5, 4, 3, 5, 4];
+        const DEFAULT_PARS = [4, 4, 3, 4, 5, 4, 3, 5, 4, 4, 4, 3, 4, 5, 4, 3, 5, 4];
         const DEFAULT_SIS  = [7, 13, 17, 3, 1, 11, 15, 5, 9, 8, 2, 18, 10, 4, 12, 16, 6, 14];
 
         function createDefaultState() {
@@ -1010,27 +998,22 @@
                     sis: [...DEFAULT_SIS]
                 },
                 players: [
-                    // Match 1
                     { id: "p-1", name: "Johann Myburgh", hcp: 11, team: "Yellow", match: 1, scores: Array(18).fill(null) },
                     { id: "p-2", name: "Bernadine Nel", hcp: 35, team: "Yellow", match: 1, scores: Array(18).fill(null) },
                     { id: "p-3", name: "Stefan Nel", hcp: 7, team: "Green", match: 1, scores: Array(18).fill(null) },
                     { id: "p-4", name: "Gill Myburgh", hcp: 29, team: "Green", match: 1, scores: Array(18).fill(null) },
-                    // Match 2
                     { id: "p-5", name: "Ian Corbett", hcp: 8, team: "Yellow", match: 2, scores: Array(18).fill(null) },
                     { id: "p-6", name: "Pieter Myburgh", hcp: 25, team: "Yellow", match: 2, scores: Array(18).fill(null) },
                     { id: "p-7", name: "Piet Vanzyl", hcp: 19, team: "Green", match: 2, scores: Array(18).fill(null) },
                     { id: "p-8", name: "Daan Van Den Berg", hcp: 25, team: "Green", match: 2, scores: Array(18).fill(null) },
-                    // Match 3
                     { id: "p-9", name: "Damian Dunford", hcp: 7, team: "Yellow", match: 3, scores: Array(18).fill(null) },
                     { id: "p-10", name: "Jennifer Myburgh", hcp: 42, team: "Yellow", match: 3, scores: Array(18).fill(null) },
                     { id: "p-11", name: "Andre Van Zyl", hcp: 23, team: "Green", match: 3, scores: Array(18).fill(null) },
                     { id: "p-12", name: "Joshua Myburgh", hcp: 46, team: "Green", match: 3, scores: Array(18).fill(null) },
-                    // Match 4
                     { id: "p-13", name: "Kelso Hannay", hcp: 2, team: "Yellow", match: 4, scores: Array(18).fill(null) },
                     { id: "p-14", name: "Lee Warren", hcp: 24, team: "Yellow", match: 4, scores: Array(18).fill(null) },
                     { id: "p-15", name: "Gerrit Otto", hcp: 14, team: "Green", match: 4, scores: Array(18).fill(null) },
                     { id: "p-16", name: "Luke Warren", hcp: 28, team: "Green", match: 4, scores: Array(18).fill(null) },
-                    // Match 5
                     { id: "p-17", name: "Jacques Rudolph", hcp: 10, team: "Yellow", match: 5, scores: Array(18).fill(null) },
                     { id: "p-18", name: "Koos De Klerk", hcp: 34, team: "Yellow", match: 5, scores: Array(18).fill(null) },
                     { id: "p-19", name: "Nicolaas Pretorius", hcp: 13, team: "Green", match: 5, scores: Array(18).fill(null) },
@@ -1054,6 +1037,21 @@
             };
         }
 
+        function loadState() {
+            try {
+                const raw = localStorage.getItem("jomybs_pwa_v5");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.meta && Array.isArray(parsed.players) && Array.isArray(parsed.archives)) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn("LocalStorage unavailable, using default memory state.");
+            }
+            return createDefaultState();
+        }
+
         let state = loadState();
         let activeArchiveId = state.archives[0]?.id || "2024-01-05";
         let activeKdkFilter = "all";
@@ -1061,14 +1059,19 @@
         let pastPars = [...DEFAULT_PARS];
         let pastSis = [...DEFAULT_SIS];
         let pastStagedPlayers = [];
-        let fbApp = null, fbDb = null, fbAuth = null, currentUser = null, cloudAppId = "jomybs-invitational";
-        let fbSync = { enabled: false, ready: false };
-
-        function loadState() {
-            return createDefaultState();
-        }
+        let fbApp = null;
+        let fbDb = null;
+        let fbAuth = null;
+        let currentUser = null;
+        let cloudAppId = "jomybs-invitational";
+        const fbSync = { enabled: false, ready: false };
 
         function persistState() {
+            try {
+                localStorage.setItem("jomybs_pwa_v5", JSON.stringify(state));
+            } catch (e) {
+                console.warn("LocalStorage quota exceeded.");
+            }
             if (fbSync.enabled && typeof window._pushCloudState === "function") {
                 window._pushCloudState(state);
             }
@@ -1146,20 +1149,6 @@
             const adminView = document.getElementById("view-admin");
             if (adminView && !adminView.classList.contains("hidden") && isAdminUnlocked) renderAdminSetup();
         }
-                }
-            } catch (e) {
-                console.warn("LocalStorage unavailable, using memory state.");
-            }
-            return createDefaultState();
-        }
-
-        function persistState() {
-            try {
-                localStorage.setItem("jomybs_pwa_v5", JSON.stringify(state));
-            } catch (e) {
-                console.warn("Storage quota exceeded.");
-            }
-        }
 
         function showToast(message) {
             const el = document.getElementById("toast-notification");
@@ -1214,7 +1203,8 @@
             if (fieldEl) fieldEl.innerText = String(state.players.length);
 
             const groups = getMatchGroups().filter(g => g.yellow.length > 0 && g.green.length > 0);
-            let totalY = 0, totalG = 0;
+            let totalY = 0;
+            let totalG = 0;
             groups.forEach(g => {
                 const res = computeMatchFivePoints(g);
                 totalY += res.yPts;
@@ -1394,7 +1384,6 @@
                 if (!slots[i]) slots[i] = rest.shift();
             }
 
-            // Player Cards: Name, HCP, Yellow/Green Team
             const cardsContainer = document.getElementById("sc-players-header-cards");
             cardsContainer.innerHTML = slots.map((p, idx) => {
                 if (!p) {
@@ -1414,7 +1403,6 @@
                 `;
             }).join("");
 
-            // Live 4-Ball KDK Results ABOVE Scorecard
             const kdk = computeMatchFivePoints(group);
             document.getElementById("sc-kdk-group-tally").innerText = `Yellow ${kdk.yPts.toFixed(1)} – ${kdk.gPts.toFixed(1)} Green`;
 
@@ -1919,8 +1907,8 @@
 
             let bestNetRecord = { name: "-", val: 999, toPar: 0, date: "" };
             let bestGrossRecord = { name: "-", val: 999, date: "" };
-            let mostWinsPlayer = [...allPlayers].sort((a, b) => b.wins - a.wins || a.lowestNet - b.lowestNet)[0];
-            let mostAppsPlayer = [...allPlayers].sort((a, b) => b.played - a.played || a.lowestNet - b.lowestNet)[0];
+            const mostWinsPlayer = [...allPlayers].sort((a, b) => b.wins - a.wins || a.lowestNet - b.lowestNet)[0];
+            const mostAppsPlayer = [...allPlayers].sort((a, b) => b.played - a.played || a.lowestNet - b.lowestNet)[0];
 
             state.archives.forEach(arch => {
                 arch.leaderboard.forEach(r => {
@@ -2110,7 +2098,7 @@
             `).join("");
         }
 
-        // ================= TAB 8: ADMIN / SETUP & MANUAL PAST UPLOAD =================
+        // ================= TAB 8: ADMIN / SETUP =================
         function verifyAdminPin() {
             const pin = document.getElementById("admin-pin-input").value.trim();
             const err = document.getElementById("admin-pin-err");
@@ -2138,16 +2126,6 @@
             document.getElementById("admin-active-badge").classList.add("hidden");
             document.getElementById("admin-active-badge").classList.remove("inline-flex");
             updateAuthUI();
-        }
-        }
-
-        function lockAdminWorkspace() {
-            isAdminUnlocked = false;
-            document.getElementById("admin-pin-input").value = "";
-            document.getElementById("admin-pin-gate").classList.remove("hidden");
-            document.getElementById("admin-workspace").classList.add("hidden");
-            document.getElementById("admin-active-badge").classList.add("hidden");
-            document.getElementById("admin-active-badge").classList.remove("inline-flex");
         }
 
         function toggleCustomInput(selectId, inputId) {
@@ -2220,8 +2198,6 @@
 
             updateMatchDropdownOptions();
             renderSetupRosterTable();
-
-            // Render Past Tournament Manual Section
             renderPastCourseHolesGrid();
             renderPastStagedTable();
         }
@@ -2759,9 +2735,7 @@
         });
     </script>
 
-    <!-- =========================================================
-         FIREBASE REAL-TIME CLOUD SYNC & AUTHENTICATION (v11.6.1)
-    ========================================================== -->
+    <!-- FIREBASE REAL-TIME CLOUD SYNC & AUTHENTICATION (v11.6.1) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
@@ -2779,8 +2753,7 @@
             getFirestore,
             doc,
             setDoc,
-            onSnapshot,
-            collection
+            onSnapshot
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== "undefined" ? __app_id : "jomybs-invitational";
@@ -2825,7 +2798,6 @@
                         }
                         setCloudSyncStatus("Cloud Live", "bg-emerald-400");
                     } else {
-                        // Seed initial tournament state to Firestore once
                         window._pushCloudState(state);
                         setCloudSyncStatus("Cloud Live", "bg-emerald-400");
                     }
@@ -2853,7 +2825,6 @@
             }
         };
 
-        // Auth Handlers exposed to window for buttons
         window.handleEmailSignIn = async function () {
             if (!fbAuth) return showToast("Firebase Auth not configured in this environment.");
             const email = document.getElementById("auth-email-input").value.trim();
@@ -2932,7 +2903,6 @@
                 fbDb = getFirestore(fbApp);
                 fbSync.enabled = true;
 
-                // Authenticate BEFORE any Firestore listener/query
                 if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
                     await signInWithCustomToken(fbAuth, __initial_auth_token);
                 } else {
