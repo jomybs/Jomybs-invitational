@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#0b130e]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b130e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>JoMybs Invitational & KDK Cup</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        augusta: {
+                            950: '#0b130e',
+                            900: '#142219',
+                            800: '#1e3526',
+                            700: '#274632'
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#f5c265',
+                            500: '#e5a93c',
+                            600: '#c88c24',
+                            700: '#9e6b14'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b130e;
+            color: #ecf0ed;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-crest { font-family: 'Cinzel', Georgia, serif; }
+        .gold-text-grad {
+            background: linear-gradient(135deg, #fef08a 0%, #e5a93c 55%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-augusta {
+            background-color: #142219;
+            border: 1px solid #1e3526;
+            border-radius: 1rem;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #0b130e; }
+        ::-webkit-scrollbar-thumb { background: #1e3526; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e5a93c; }
+
+        /* Custom Styled Selects */
+        select.augusta-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a93c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 0.85em;
+            padding-right: 1.65rem;
+        }
+        select.hole-score-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a93c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.25rem center;
+            background-size: 0.75em;
+            padding-right: 1rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-augusta-950">
+
+    <!-- =========================================================
+         PERSISTENT STICKY HEADER WITH JOMYBS GOLF CREST
+    ========================================================== -->
+    <header class="bg-gradient-to-r from-[#0b130e] via-[#142219] to-[#0b130e] border-b border-gold-500/30 sticky top-0 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-gold-500 shadow-lg bg-[#0d4a25] flex-shrink-0" id="header-logo-container"></div>
+                <div>
+                    <h1 id="header-tourn-title" class="font-crest font-bold text-sm sm:text-xl tracking-wider text-white uppercase leading-tight">
+                        JoMybs <span class="gold-text-grad">Invitational</span>
+                    </h1>
+                    <p id="header-tourn-sub" class="text-[10px] sm:text-xs text-emerald-400 font-semibold tracking-widest uppercase">
+                        Cullinan Golf Club • The KDK Cup
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <span id="cloud-sync-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-700/50">
+                    <span id="cloud-sync-dot" class="w-2 h-2 mr-1.5 bg-amber-400 rounded-full animate-pulse"></span>
+                    <span id="cloud-sync-text">Connecting...</span>
+                </span>
+                <button onclick="openAuthModal()" id="auth-header-btn" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-[#0b130e] text-gold-400 border border-gold-500/40 hover:bg-gold-500/10 transition">
+                    <i class="fa-solid fa-user-circle mr-1.5"></i>
+                    <span id="auth-header-label">Sign In</span>
+                </button>
+                <span id="admin-active-badge" class="hidden items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40">
+                    <i class="fa-solid fa-unlock-keyhole mr-1"></i> Admin
+                </span>
+            </div>
+        </div>
+
+        <!-- HORIZONTAL SCROLLABLE NAVIGATION TABS (TABS 1 TO 8) -->
+        <nav class="bg-[#0e1912] border-t border-augusta-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto flex space-x-1 px-2 py-1.5 min-w-max">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-gold-500 text-augusta-950 shadow transition">
+                    <i class="fa-solid fa-house"></i><span>Home</span>
+                </button>
+                <button onclick="switchTab('scorecard')" id="nav-scorecard" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-clipboard-list"></i><span>Scorecard</span>
+                </button>
+                <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-ranking-star"></i><span>Leaderboard</span>
+                </button>
+                <button onclick="switchTab('kdk')" id="nav-kdk" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-trophy"></i><span>KDK Cup</span>
+                </button>
+                <button onclick="switchTab('archives')" id="nav-archives" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-box-archive"></i><span>Archives</span>
+                </button>
+                <button onclick="switchTab('records')" id="nav-records" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-id-card"></i><span>Records & Bios</span>
+                </button>
+                <button onclick="switchTab('media')" id="nav-media" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-photo-film"></i><span>Media</span>
+                </button>
+                <button onclick="switchTab('admin')" id="nav-admin" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gold-400 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-user-shield"></i><span>Admin / Setup</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- TOAST FEEDBACK BANNER -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-300">
+        <div class="bg-[#142219] border-2 border-gold-500 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2.5 text-xs font-bold">
+            <i class="fa-solid fa-circle-check text-gold-400 text-base"></i>
+            <span id="toast-text">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- FIREBASE AUTHENTICATION & ACCOUNT MODAL -->
+    <div id="auth-modal" class="fixed inset-0 z-[60] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-augusta w-full max-w-md p-6 border-2 border-gold-500/50 shadow-2xl space-y-5 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 mx-auto flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h3 class="font-crest text-xl font-bold text-white">Clubhouse Account & Sync</h3>
+                <p class="text-xs text-slate-400">Sign in to sync live scores, leaderboards & KDK Cup standings across all devices.</p>
+            </div>
+
+            <!-- Signed-In View -->
+            <div id="auth-signed-in-panel" class="hidden space-y-4">
+                <div class="bg-[#0b130e] border border-augusta-800 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-semibold">Account</span>
+                        <span id="auth-user-display" class="text-white font-bold truncate max-w-[200px]">Guest</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-semibold">Role</span>
+                        <span id="auth-user-role-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-700/50 font-bold text-[10px]">Player / Spectator</span>
+                    </div>
+                    <div class="pt-2 border-t border-augusta-800">
+                        <span class="text-slate-500 text-[10px] uppercase font-bold block">User ID</span>
+                        <code id="auth-user-id-full" class="text-[10px] text-gold-400 break-all select-all block mt-0.5"></code>
+                    </div>
+                </div>
+                <button onclick="handleSignOut()" class="w-full py-2.5 rounded-xl bg-red-950/70 hover:bg-red-900/70 text-red-300 border border-red-800/60 font-bold text-xs transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Sign Out
+                </button>
+            </div>
+
+            <!-- Sign-In / Sign-Up Form -->
+            <div id="auth-signed-out-panel" class="space-y-4">
+                <div class="space-y-2.5">
+                    <input type="email" id="auth-email-input" placeholder="Email address" class="w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-gold-500">
+                    <input type="password" id="auth-password-input" placeholder="Password (min. 6 characters)" class="w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-gold-500">
+                    <p id="auth-error-msg" class="text-[11px] text-red-400 font-semibold hidden"></p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="handleEmailSignIn()" class="py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-bold text-xs transition">
+                            Sign In
+                        </button>
+                        <button onclick="handleEmailSignUp()" class="py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs transition">
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 text-[10px] text-slate-500 uppercase font-bold">
+                    <div class="flex-1 h-px bg-augusta-800"></div>
+                    <span>OR</span>
+                    <div class="flex-1 h-px bg-augusta-800"></div>
+                </div>
+
+                <button onclick="handleGoogleSignIn()" class="w-full py-2.5 rounded-xl bg-[#0b130e] hover:bg-augusta-800 border border-augusta-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-google text-gold-400"></i> Continue with Google
+                </button>
+            </div>
+        </div>
+    </div>
+                    <h2 class="font-crest text-3xl sm:text-4xl font-extrabold text-white tracking-wide">
+                        The <span class="gold-text-grad">JoMybs</span> Invitational
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emerald-400 font-semibold uppercase tracking-widest">
+                        Featuring The KDK Cup • Yellow Team vs. Green Team
+                    </p>
+                </div>
+
+                <!-- Live Quick-Status Summary -->
+                <div id="home-live-summary" class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-2xl mx-auto">
+                    <div class="bg-[#0b130e]/90 border border-yellow-500/40 rounded-xl p-3">
+                        <span class="text-[10px] font-bold uppercase text-yellow-400 block">Yellow Team</span>
+                        <span id="home-kdk-yellow" class="font-crest text-xl sm:text-2xl font-extrabold text-yellow-400">0.0</span>
+                    </div>
+                    <div class="bg-[#0b130e]/90 border border-gold-500/40 rounded-xl p-3">
+                        <span class="text-[10px] font-bold uppercase text-gold-400 block">Active Field</span>
+                        <span id="home-active-field" class="font-crest text-xl sm:text-2xl font-extrabold text-white">20</span>
+                    </div>
+                    <div class="bg-[#0b130e]/90 border border-emerald-500/40 rounded-xl p-3">
+                        <span class="text-[10px] font-bold uppercase text-emerald-400 block">Green Team</span>
+                        <span id="home-kdk-green" class="font-crest text-xl sm:text-2xl font-extrabold text-emerald-400">0.0</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-augusta-800 max-w-2xl mx-auto"></div>
+
+                <!-- Personalizable Heritage & Story Card -->
+                <div class="max-w-2xl mx-auto text-left space-y-4 bg-[#0b130e]/80 p-5 sm:p-7 rounded-2xl border border-augusta-800">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-crest text-lg sm:text-xl font-bold text-gold-400 flex items-center">
+                            <i class="fa-solid fa-book-open mr-2.5 text-sm"></i> Our Story & Heritage
+                        </h3>
+                        <button onclick="toggleHomeStoryEdit()" id="btn-edit-story" class="text-[11px] font-bold text-slate-400 hover:text-gold-400 px-2.5 py-1 rounded-lg bg-augusta-900 border border-augusta-800 transition">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Personalize Text
+                        </button>
+                    </div>
+
+                    <div id="home-story-display" class="space-y-3.5 text-sm text-slate-300 leading-relaxed whitespace-pre-line"></div>
+
+                    <div id="home-story-editor" class="hidden space-y-3">
+                        <textarea id="home-story-textarea" rows="8" class="w-full bg-[#142219] border border-gold-500/50 rounded-xl p-3.5 text-xs sm:text-sm text-white leading-relaxed outline-none focus:border-gold-500"></textarea>
+                        <div class="flex justify-end gap-2">
+                            <button onclick="cancelHomeStoryEdit()" class="px-3.5 py-1.5 rounded-lg bg-augusta-800 text-slate-300 text-xs font-semibold">Cancel</button>
+                            <button onclick="saveHomeStory()" class="px-4 py-1.5 rounded-lg bg-gold-500 text-augusta-950 text-xs font-bold">Save Story</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 2: SCORECARD (MATCH 1-6 + LIVE 4-BALL KDK TOP + 3x6 + GROSS (NET))
+        ====================================================== -->
+        <section id="view-scorecard" class="tab-view hidden space-y-5">
+            <div class="card-augusta p-4 sm:p-6 space-y-5 shadow-xl">
+                <!-- Top Bar: Match 1–6 Dropdown Selector -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-augusta-800 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">Live Match & Stroke Play Entry</span>
+                        <h2 class="font-crest text-xl sm:text-2xl font-bold text-white">Scorecard</h2>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <label for="sc-match-dropdown" class="text-xs font-bold text-slate-400 uppercase hidden sm:inline">Select Match:</label>
+                        <select id="sc-match-dropdown" onchange="renderScorecard()" class="augusta-select bg-[#0b130e] text-gold-400 border border-gold-500/50 text-xs sm:text-sm rounded-xl px-4 py-2.5 font-bold outline-none focus:border-gold-500">
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Selected Match 4 Players (Names, HCP, Yellow/Green Team) -->
+                <div id="sc-players-header-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+                <!-- LIVE 4-BALL KDK RESULTS SUMMARY ABOVE SCORECARD -->
+                <div class="bg-[#0b130e] p-4 rounded-xl border border-gold-500/40 space-y-3 shadow-inner">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-crest text-xs sm:text-sm font-bold text-gold-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-trophy mr-2"></i> Live KDK Cup Results — This 4-Ball (5.0 Pts)
+                        </h3>
+                        <span id="sc-kdk-group-tally" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-augusta-900 border border-augusta-700 text-white">
+                            Yellow 2.5 – 2.5 Green
+                        </span>
+                    </div>
+                    <div id="sc-kdk-top-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs"></div>
+                </div>
+
+                <!-- TRADITIONAL 3x6-HOLE SCORECARD WITH 0-9 DROPDOWNS & GROSS (NET) -->
+                <div class="overflow-x-auto rounded-xl border border-augusta-800">
+                    <table class="w-full text-center text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-[#0b130e] text-slate-300 border-b border-augusta-700 font-bold">
+                                <th class="py-2.5 px-2.5 text-left min-w-[88px]">Hole</th>
+                                <th class="py-2.5 px-1.5 border-l border-augusta-800 min-w-[40px] text-slate-400">Par</th>
+                                <th class="py-2.5 px-1.5 border-l border-augusta-800 min-w-[38px] text-slate-500">SI</th>
+                                <th id="sc-col-p1" class="py-2.5 px-2 border-l border-augusta-800 min-w-[100px]">Player 1</th>
+                                <th id="sc-col-p2" class="py-2.5 px-2 border-l border-augusta-800 min-w-[100px]">Player 2</th>
+                                <th id="sc-col-p3" class="py-2.5 px-2 border-l border-augusta-800 min-w-[100px]">Player 3</th>
+                                <th id="sc-col-p4" class="py-2.5 px-2 border-l border-augusta-800 min-w-[100px]">Player 4</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sc-tbody" class="divide-y divide-augusta-800/70"></tbody>
+                    </table>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                    <span><i class="fa-solid fa-circle-info text-gold-400 mr-1"></i> Displays <strong>Gross (Net)</strong> per hole & 6-hole block. Gold dots indicate handicap strokes.</span>
+                    <button onclick="showToast('Scorecard saved & synced!')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-bold text-xs shadow transition">
+                        <i class="fa-solid fa-check mr-1"></i> Sync Scores
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: LEADERBOARD (MINI TOP 3 GROSS + MAIN STROKE PLAY NET)
+        ====================================================== -->
+        <section id="view-leaderboard" class="tab-view hidden space-y-5">
+            <!-- Mini Top 3 Gross Live Leaderboard Card -->
+            <div class="card-augusta p-4 sm:p-5 border-gold-500/40 bg-gradient-to-r from-[#142219] via-[#182a1f] to-[#142219] shadow-xl space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-crest text-sm sm:text-base font-bold text-gold-400 uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-fire text-gold-400 mr-2"></i> Top 3 Gross Live Leaderboard
+                    </h3>
+                    <span class="text-[11px] text-slate-400 font-semibold">Lowest Gross Scores</span>
+                </div>
+                <div id="lb-top3-gross-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Main Stroke Play NET Leaderboard -->
+            <div class="card-augusta p-5 sm:p-6 space-y-4 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-augusta-800 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">JoMybs Invitational Individual Standings</span>
+                        <h2 class="font-crest text-xl sm:text-2xl font-bold text-white">Stroke Play NET Leaderboard</h2>
+                    </div>
+                    <span id="lb-meta-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-[#0b130e] border border-augusta-700 text-gold-400">
+                        Course Par 72
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-augusta-800">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-[#0b130e] text-slate-400 uppercase text-[11px] font-bold border-b border-augusta-700">
+                            <tr>
+                                <th class="py-3 px-3 text-center w-12">Pos</th>
+                                <th class="py-3 px-3">Player</th>
+                                <th class="py-3 px-3 text-center">Team</th>
+                                <th class="py-3 px-3 text-center">HCP</th>
+                                <th class="py-3 px-3 text-center">Thru</th>
+                                <th class="py-3 px-3 text-center">Gross</th>
+                                <th class="py-3 px-3 text-center">Net</th>
+                                <th class="py-3 px-3 text-center">To Par</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lb-net-tbody" class="divide-y divide-augusta-800/70"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: KDK CUP (YELLOW VS GREEN + POINTS TO WIN + 3 SESSIONS)
+        ====================================================== -->
+        <section id="view-kdk" class="tab-view hidden space-y-5">
+            <div class="card-augusta p-5 sm:p-6 space-y-6 shadow-xl">
+                <div class="bg-gradient-to-r from-yellow-950/40 via-[#0b130e] to-emerald-950/40 border border-gold-500/40 rounded-2xl p-5 sm:p-6 text-center space-y-4">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>The KDK Cup • Team Match Play</span>
+                    </div>
+                    <div id="kdk-win-target-text" class="text-sm sm:text-base font-extrabold text-gold-400">
+                        Points to Win: 13.0 Pts (25.0 Total Points Available)
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+                        <div class="bg-yellow-950/50 border-2 border-yellow-500/60 rounded-2xl p-4">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-yellow-400 block">Yellow Team</span>
+                            <span id="kdk-total-yellow" class="font-crest text-4xl sm:text-5xl font-extrabold text-yellow-400 mt-1 block">0.0</span>
+                        </div>
+                        <div class="bg-emerald-950/50 border-2 border-emerald-500/60 rounded-2xl p-4">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 block">Green Team</span>
+                            <span id="kdk-total-green" class="font-crest text-4xl sm:text-5xl font-extrabold text-emerald-400 mt-1 block">0.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session Filter Pills -->
+                <div class="flex space-x-2 overflow-x-auto pb-1">
+                    <button onclick="filterKdkSession('all', this)" class="kdk-pill px-4 py-2 rounded-xl text-xs font-bold bg-gold-500 text-augusta-950 shadow whitespace-nowrap">
+                        All Sessions
+                    </button>
+                    <button onclick="filterKdkSession('s1', this)" class="kdk-pill px-4 py-2 rounded-xl text-xs font-semibold bg-[#0b130e] border border-augusta-700 text-slate-300 hover:border-gold-500 whitespace-nowrap">
+                        Session 1: Holes 1–6 (Betterball)
+                    </button>
+                    <button onclick="filterKdkSession('s2', this)" class="kdk-pill px-4 py-2 rounded-xl text-xs font-semibold bg-[#0b130e] border border-augusta-700 text-slate-300 hover:border-gold-500 whitespace-nowrap">
+                        Session 2: Holes 7–12 (Crossed)
+                    </button>
+                    <button onclick="filterKdkSession('s3', this)" class="kdk-pill px-4 py-2 rounded-xl text-xs font-semibold bg-[#0b130e] border border-augusta-700 text-slate-300 hover:border-gold-500 whitespace-nowrap">
+                        Session 3: Holes 13–18 (Direct)
+                    </button>
+                </div>
+
+                <div id="kdk-sessions-container" class="space-y-5"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 5: ARCHIVES (HISTORICAL + SAVED + MANUALLY UPLOADED)
+        ====================================================== -->
+        <section id="view-archives" class="tab-view hidden space-y-5">
+            <div class="card-augusta p-5 sm:p-6 space-y-5 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-augusta-800 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Tournament History</span>
+                        <h2 class="font-crest text-xl sm:text-2xl font-bold text-white">Completed Tournament Archives</h2>
+                    </div>
+                    <div id="archive-date-buttons" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div id="archive-detail-view"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 6: RECORDS & BIOS (ALL-TIME RECORDS TOP + PLAYER DROPDOWN BIO)
+        ====================================================== -->
+        <section id="view-records" class="tab-view hidden space-y-6">
+            <div class="card-augusta p-5 sm:p-6 space-y-4 shadow-xl">
+                <h2 class="font-crest text-xl font-bold text-gold-400 flex items-center">
+                    <i class="fa-solid fa-crown mr-2.5"></i> All-Time Tournament Records
+                </h2>
+                <div id="records-top-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <div class="card-augusta p-5 sm:p-6 space-y-5 shadow-xl border-gold-500/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-augusta-800 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Player Profiles</span>
+                        <h3 class="font-crest text-xl font-bold text-white">Individual Career Bio</h3>
+                    </div>
+                    <div class="w-full sm:w-72">
+                        <label for="bio-player-dropdown" class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Select Golfer:</label>
+                        <select id="bio-player-dropdown" onchange="renderSelectedPlayerBio()" class="augusta-select w-full bg-[#0b130e] border border-gold-500/50 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-gold-400 font-bold outline-none focus:border-gold-500"></select>
+                    </div>
+                </div>
+
+                <div id="selected-player-bio-card"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 7: MEDIA (PHOTOS & VIDEOS GALLERY + UPLOAD)
+        ====================================================== -->
+        <section id="view-media" class="tab-view hidden space-y-5">
+            <div class="card-augusta p-5 sm:p-6 space-y-5 shadow-xl">
+                <div class="border-b border-augusta-800 pb-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Clubhouse Moments</span>
+                    <h2 class="font-crest text-xl sm:text-2xl font-bold text-white">Tournament Photos & Videos</h2>
+                </div>
+
+                <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                    <div class="sm:col-span-2">
+                        <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Choose Photo or Video</label>
+                        <input type="file" id="media-file-input" accept="image/*,video/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-augusta-950 hover:file:bg-gold-400 cursor-pointer bg-[#142219] border border-augusta-700 rounded-xl p-1">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Caption / Event</label>
+                        <input type="text" id="media-caption-input" placeholder="e.g., 18th Green Putt..." class="w-full bg-[#142219] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <button onclick="handleMediaUpload()" class="w-full py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-bold text-xs shadow transition">
+                            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Upload Media
+                        </button>
+                    </div>
+                </div>
+
+                <div id="media-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 8: ADMIN / SETUP (PIN 1818 • CREATE + MANUAL PAST UPLOAD)
+        ====================================================== -->
+        <section id="view-admin" class="tab-view hidden space-y-6">
+            <!-- PIN Gate -->
+            <div id="admin-pin-gate" class="card-augusta p-8 max-w-md mx-auto text-center space-y-5 shadow-2xl border-gold-500/40">
+                <div class="w-14 h-14 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 mx-auto flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h2 class="font-crest text-xl font-bold text-white">Organizer Admin & Setup</h2>
+                    <p class="text-xs text-slate-400 mt-1">Enter Organizer PIN to create tournaments, configure course pars & stroke indexes, assign teams/matches, archive completed tournaments, or upload past tournaments manually.</p>
+                </div>
+                <div class="space-y-3">
+                    <input type="password" id="admin-pin-input" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="Enter PIN (1818)" class="w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-widest text-gold-400 outline-none focus:border-gold-500">
+                    <p id="admin-pin-err" class="text-xs text-red-400 font-semibold hidden">Invalid PIN. Please enter 1818.</p>
+                    <button onclick="verifyAdminPin()" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-bold text-sm shadow-lg transition">
+                        Unlock Setup Suite
+                    </button>
+                </div>
+            </div>
+
+            <!-- Unlocked Admin Workspace -->
+            <div id="admin-workspace" class="hidden space-y-6">
+                <!-- 1. Create / Configure Live Tournament From Scratch -->
+                <div class="card-augusta p-5 sm:p-6 space-y-5 shadow-xl border-gold-500/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-augusta-800 pb-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Step 1: Live Tournament & Course Setup</span>
+                            <h2 class="font-crest text-xl font-bold text-white">Create / Configure Tournament</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="startFreshTournamentTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-900/70 hover:bg-emerald-800 text-emerald-300 border border-emerald-600/50 text-xs font-bold transition">
+                                <i class="fa-solid fa-file-circle-plus mr-1"></i> New Blank Tournament
+                            </button>
+                            <button onclick="lockAdminWorkspace()" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-800/50 text-xs font-bold">
+                                <i class="fa-solid fa-lock mr-1"></i> Lock
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Tournament Title</label>
+                            <select id="setup-title-select" onchange="handleSetupDropdown('title')" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="JoMybs Invitational">JoMybs Invitational</option>
+                                <option value="JoMybs Spring Classic">JoMybs Spring Classic</option>
+                                <option value="JoMybs Championship">JoMybs Championship</option>
+                                <option value="The KDK Cup Showdown">The KDK Cup Showdown</option>
+                                <option value="__CUSTOM__">+ Custom Title...</option>
+                            </select>
+                            <input type="text" id="setup-title-custom" onchange="syncSetupMeta()" placeholder="Enter custom title..." class="hidden mt-1.5 w-full bg-[#0b130e] border border-gold-500 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Venue / Golf Club</label>
+                            <select id="setup-venue-select" onchange="handleSetupDropdown('venue')" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="Cullinan Golf Club">Cullinan Golf Club</option>
+                                <option value="Services Golf Club">Services Golf Club</option>
+                                <option value="Silver Lakes Golf Estate">Silver Lakes Golf Estate</option>
+                                <option value="Woodhill Country Club">Woodhill Country Club</option>
+                                <option value="Irene Country Club">Irene Country Club</option>
+                                <option value="__CUSTOM__">+ Custom Venue...</option>
+                            </select>
+                            <input type="text" id="setup-venue-custom" onchange="syncSetupMeta()" placeholder="Enter custom venue..." class="hidden mt-1.5 w-full bg-[#0b130e] border border-gold-500 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Tournament Date</label>
+                            <input type="date" id="setup-date-input" onchange="syncSetupMeta()" class="w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-gold-400 font-bold outline-none focus:border-gold-500">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Field Size</label>
+                            <select id="setup-fieldsize-select" onchange="syncSetupMeta()" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="8">8 Players (2 Matches)</option>
+                                <option value="12">12 Players (3 Matches)</option>
+                                <option value="16">16 Players (4 Matches)</option>
+                                <option value="20" selected>20 Players (5 Matches)</option>
+                                <option value="24">24 Players (6 Matches)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Course Holes</label>
+                            <select id="setup-holes-select" onchange="handleHolesCountChange()" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="18" selected>18 Holes</option>
+                                <option value="9">9 Holes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gold-400 uppercase tracking-wider">
+                                <i class="fa-solid fa-flag mr-1.5"></i> Course Hole-by-Hole Par & Stroke Index Setup
+                            </span>
+                            <span id="setup-total-par-badge" class="text-xs font-extrabold text-emerald-400">Total Course Par: 72</span>
+                        </div>
+                        <div id="setup-course-holes-grid" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- 2. Add Players into Teams, 4-Balls & Handicaps -->
+                <div class="card-augusta p-5 sm:p-6 space-y-4 shadow-xl">
+                    <div class="border-b border-augusta-800 pb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Step 2: Player Roster & Match Assignments</span>
+                        <h3 class="font-crest text-xl font-bold text-white">Add Players to Teams & 4-Ball Matches</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                        <div class="lg:col-span-2">
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Previous Player or New Player</label>
+                            <select id="setup-player-dropdown" onchange="handleSetupPlayerSelectChange()" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold outline-none focus:border-gold-500"></select>
+                            <input type="text" id="setup-new-player-input" placeholder="Enter new player full name..." class="hidden mt-2 w-full bg-[#0b130e] border border-gold-500 rounded-xl px-3 py-2 text-xs text-white font-semibold outline-none">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Handicap (HCP)</label>
+                            <select id="setup-hcp-select" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2.5 text-xs text-gold-400 font-bold outline-none focus:border-gold-500"></select>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Team</label>
+                            <select id="setup-team-select" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="Yellow">Yellow Team</option>
+                                <option value="Green">Green Team</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">4-Ball Match</label>
+                            <select id="setup-match-select" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="1">Match 1</option>
+                                <option value="2">Match 2</option>
+                                <option value="3">Match 3</option>
+                                <option value="4">Match 4</option>
+                                <option value="5">Match 5</option>
+                                <option value="6">Match 6</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-1">
+                        <button onclick="addPlayerToTournament()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-bold text-xs shadow-lg transition">
+                            <i class="fa-solid fa-user-plus mr-1.5"></i> Add Player to Match
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-augusta-800 mt-4">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#0b130e] text-slate-400 uppercase text-[11px] font-bold border-b border-augusta-700">
+                                <tr>
+                                    <th class="py-3 px-3">Player</th>
+                                    <th class="py-3 px-3">HCP</th>
+                                    <th class="py-3 px-3">Team</th>
+                                    <th class="py-3 px-3">4-Ball Match</th>
+                                    <th class="py-3 px-3 text-center">Remove</th>
+                                </tr>
+                            </thead>
+                            <tbody id="setup-roster-tbody" class="divide-y divide-augusta-800/70"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Save Active Tournament to Archives & Records -->
+                <div class="card-augusta p-5 sm:p-6 bg-gradient-to-r from-[#142219] via-[#1c3124] to-[#142219] border-gold-500/50 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400 block">Step 3: Finalize Active Event</span>
+                        <h3 class="font-crest text-lg sm:text-xl font-bold text-white">Save Active Tournament to Archives</h3>
+                        <p class="text-xs text-slate-300 mt-1">Saves the active tournament leaderboard into <strong>Tab 5 (Archives)</strong> and updates all career stats, wins, lowest scores, and handicaps in <strong>Tab 6 (Records & Bios)</strong>.</p>
+                    </div>
+                    <button onclick="completeAndArchiveTournament()" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-extrabold text-xs sm:text-sm shadow-xl whitespace-nowrap transition">
+                        <i class="fa-solid fa-box-archive mr-2"></i> Save Tournament to Archives
+                    </button>
+                </div>
+
+                <!-- 4. BOTTOM SECTION: UPLOAD PAST TOURNAMENT MANUALLY -->
+                <div id="manual-past-tournament-section" class="card-augusta p-5 sm:p-6 space-y-5 shadow-2xl border-2 border-gold-500/50 bg-gradient-to-b from-[#142219] to-[#0c1610]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-augusta-800 pb-4">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-gold-400 flex items-center">
+                                <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Historical Importer • Bottom of Admin Setup
+                            </span>
+                            <h3 class="font-crest text-xl sm:text-2xl font-bold text-white mt-0.5">Upload Past Tournament Manually</h3>
+                            <p class="text-xs text-slate-400 mt-1">Configure a past tournament's full details, course setup, and player results (Gross, Net, HCP, Rank, Team, 4-Ball) and publish directly to <strong>Archives (Tab 5)</strong> and <strong>Records & Bios (Tab 6)</strong>.</p>
+                        </div>
+                        <button onclick="clearManualPastForm()" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-augusta-900 hover:bg-augusta-800 text-slate-300 border border-augusta-700 text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Manual Form
+                        </button>
+                    </div>
+
+                    <!-- Past Tournament Metadata Dropdowns & Inputs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Past Tournament Title</label>
+                            <select id="past-title-select" onchange="toggleCustomInput('past-title-select', 'past-title-custom')" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="JoMybs Invitational">JoMybs Invitational</option>
+                                <option value="JoMybs Spring Classic">JoMybs Spring Classic</option>
+                                <option value="JoMybs Championship">JoMybs Championship</option>
+                                <option value="The KDK Cup Invitational">The KDK Cup Invitational</option>
+                                <option value="__CUSTOM__">+ Custom Title...</option>
+                            </select>
+                            <input type="text" id="past-title-custom" placeholder="Enter past title..." class="hidden mt-1.5 w-full bg-[#0b130e] border border-gold-500 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Venue / Golf Club</label>
+                            <select id="past-venue-select" onchange="toggleCustomInput('past-venue-select', 'past-venue-custom')" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="Cullinan Golf Club">Cullinan Golf Club</option>
+                                <option value="Services Golf Club">Services Golf Club</option>
+                                <option value="Silver Lakes Golf Estate">Silver Lakes Golf Estate</option>
+                                <option value="Woodhill Country Club">Woodhill Country Club</option>
+                                <option value="Irene Country Club">Irene Country Club</option>
+                                <option value="__CUSTOM__">+ Custom Venue...</option>
+                            </select>
+                            <input type="text" id="past-venue-custom" placeholder="Enter past venue..." class="hidden mt-1.5 w-full bg-[#0b130e] border border-gold-500 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Past Event Date</label>
+                            <input type="date" id="past-date-input" value="2024-05-12" class="w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-gold-400 font-bold outline-none focus:border-gold-500">
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Field Size</label>
+                            <select id="past-fieldsize-select" class="augusta-select w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none focus:border-gold-500">
+                                <option value="8">8 Players (2 Four-Balls)</option>
+                                <option value="12">12 Players (3 Four-Balls)</option>
+                                <option value="16" selected>16 Players (4 Four-Balls)</option>
+                                <option value="20">20 Players (5 Four-Balls)</option>
+                                <option value="24">24 Players (6 Four-Balls)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Holes & Course Par</label>
+                            <div class="flex gap-1.5">
+                                <select id="past-holes-select" onchange="renderPastCourseHolesGrid()" class="augusta-select w-1/2 bg-[#0b130e] border border-augusta-700 rounded-xl px-2 py-2 text-xs text-white font-bold outline-none">
+                                    <option value="18" selected>18 Holes</option>
+                                    <option value="9">9 Holes</option>
+                                </select>
+                                <select id="past-par-select" class="augusta-select w-1/2 bg-[#0b130e] border border-augusta-700 rounded-xl px-2 py-2 text-xs text-gold-400 font-bold outline-none">
+                                    <option value="72" selected>Par 72</option>
+                                    <option value="71">Par 71</option>
+                                    <option value="70">Par 70</option>
+                                    <option value="36">Par 36</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Past Course Hole Par & Stroke Index Editor -->
+                    <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gold-400 uppercase tracking-wider">
+                                <i class="fa-solid fa-sliders mr-1.5"></i> Past Course Hole-by-Hole Par & Stroke Index
+                            </span>
+                            <span id="past-total-par-badge" class="text-xs font-extrabold text-emerald-400">Calculated Par: 72</span>
+                        </div>
+                        <div id="past-course-holes-grid" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 gap-2"></div>
+                    </div>
+
+                    <!-- Add Player Result Row for Past Tournament -->
+                    <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800 space-y-4">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                            Add Player Result to Past Tournament
+                        </h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 items-end">
+                            <div class="lg:col-span-2">
+                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Player (Previous or New)</label>
+                                <select id="past-player-dropdown" onchange="handlePastPlayerSelectChange()" class="augusta-select w-full bg-[#142219] border border-augusta-700 rounded-xl px-3 py-2 text-xs text-white font-bold outline-none"></select>
+                                <input type="text" id="past-new-player-input" placeholder="Enter new player name..." class="hidden mt-1.5 w-full bg-[#142219] border border-gold-500 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">HCP</label>
+                                <input type="number" id="past-hcp-input" min="0" max="54" value="18" class="w-full bg-[#142219] border border-augusta-700 rounded-xl px-2.5 py-2 text-xs text-gold-400 font-bold outline-none">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Gross Score</label>
+                                <input type="number" id="past-gross-input" min="40" max="160" value="86" oninput="autoCalcPastNet()" class="w-full bg-[#142219] border border-augusta-700 rounded-xl px-2.5 py-2 text-xs text-white font-bold outline-none">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Net Score</label>
+                                <input type="number" id="past-net-input" min="35" max="140" value="68" class="w-full bg-[#142219] border border-augusta-700 rounded-xl px-2.5 py-2 text-xs text-emerald-400 font-bold outline-none">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Team & 4-Ball</label>
+                                <div class="flex gap-1">
+                                    <select id="past-team-select" class="augusta-select w-1/2 bg-[#142219] border border-augusta-700 rounded-xl px-1.5 py-2 text-xs font-bold outline-none">
+                                        <option value="Yellow">Yellow</option>
+                                        <option value="Green">Green</option>
+                                    </select>
+                                    <select id="past-match-select" class="augusta-select w-1/2 bg-[#142219] border border-augusta-700 rounded-xl px-1.5 py-2 text-xs text-white font-bold outline-none">
+                                        <option value="1">4B 1</option>
+                                        <option value="2">4B 2</option>
+                                        <option value="3">4B 3</option>
+                                        <option value="4">4B 4</option>
+                                        <option value="5">4B 5</option>
+                                        <option value="6">4B 6</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button onclick="addPastTournamentPlayerRow()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Add Row
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Staged Past Tournament Players Table -->
+                        <div class="overflow-x-auto rounded-xl border border-augusta-800">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-[#142219] text-slate-400 uppercase text-[10px] font-bold">
+                                    <tr>
+                                        <th class="py-2.5 px-3">Player</th>
+                                        <th class="py-2.5 px-3 text-center">Team</th>
+                                        <th class="py-2.5 px-3 text-center">4-Ball</th>
+                                        <th class="py-2.5 px-3 text-center">HCP</th>
+                                        <th class="py-2.5 px-3 text-center">Gross</th>
+                                        <th class="py-2.5 px-3 text-center">Net</th>
+                                        <th class="py-2.5 px-3 text-center">Remove</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="past-staged-tbody" class="divide-y divide-augusta-800/70"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Publish Past Tournament Button -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                        <span class="text-xs text-slate-400">
+                            <i class="fa-solid fa-circle-check text-gold-400 mr-1"></i> Automatically ranks players by Net score, adds to <strong>Archives</strong>, and updates <strong>Records & Bios</strong>.
+                        </span>
+                        <button onclick="publishManualPastTournament()" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-extrabold text-xs sm:text-sm shadow-xl whitespace-nowrap transition">
+                            <i class="fa-solid fa-upload mr-2"></i> Publish Past Tournament to Archives & Bios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0b130e] border-t border-augusta-800 py-5 text-center text-xs text-slate-500 mt-auto">
+        <p class="font-crest tracking-widest text-slate-400">JOMYBS INVITATIONAL • THE KDK CUP</p>
+        <p class="mt-1">Official Mobile Progressive Web Application</p>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT ENGINE
+    ========================================================== -->
+    <script>
+        function getCrestSVG(uidPrefix) {
+            return `
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+                <circle cx="200" cy="200" r="196" fill="#0d4a25" stroke="#e5a93c" stroke-width="6"/>
+                <circle cx="200" cy="200" r="172" fill="#f8fafc" stroke="#0d4a25" stroke-width="4"/>
+                <path d="M 48,132 A 168,168 0 0,1 352,132 L 308,165 A 118,118 0 0,0 92,165 Z" fill="#0d4a25"/>
+                <path d="M 48,268 A 168,168 0 0,0 352,268 L 308,235 A 118,118 0 0,1 92,235 Z" fill="#0d4a25"/>
+                <g stroke="#c88c24" stroke-width="5">
+                    <line x1="40" y1="225" x2="95" y2="195"/><line x1="45" y1="242" x2="100" y2="212"/>
+                    <line x1="55" y1="258" x2="108" y2="228"/>
+                    <line x1="360" y1="225" x2="305" y2="195"/><line x1="355" y1="242" x2="300" y2="212"/>
+                    <line x1="345" y1="258" x2="292" y2="228"/>
+                </g>
+                <g stroke="#0d4a25" stroke-width="5" fill="none" stroke-linecap="round">
+                    <circle cx="72" cy="142" r="5"/><line x1="72" y1="147" x2="72" y2="175"/><line x1="62" y1="156" x2="82" y2="156"/><path d="M 58,166 C 58,180 86,180 86,166"/>
+                    <circle cx="328" cy="142" r="5"/><line x1="328" y1="147" x2="328" y2="175"/><line x1="318" y1="156" x2="338" y2="156"/><path d="M 314,166 C 314,180 342,180 342,166"/>
+                </g>
+                <g fill="#0d4a25" transform="translate(46, 192) scale(0.85)">
+                    <path d="M12,18 L24,10 L36,16 L26,28 L12,24 Z M38,14 L26,8 L14,14 L24,22 Z"/>
+                    <circle cx="25" cy="20" r="8" fill="none" stroke="#0d4a25" stroke-width="3"/>
+                </g>
+                <g fill="#0d4a25" transform="translate(312, 188) scale(0.85)">
+                    <circle cx="10" cy="8" r="4"/><rect x="6" y="13" width="8" height="14" rx="2"/>
+                    <circle cx="22" cy="14" r="3"/><rect x="19" y="18" width="6" height="9" rx="1"/>
+                    <circle cx="34" cy="8" r="4"/><polygon points="34,13 28,27 40,27"/>
+                </g>
+                <circle cx="200" cy="200" r="102" fill="#fef3c7" stroke="#0d4a25" stroke-width="6"/>
+                <circle cx="200" cy="200" r="95" fill="none" stroke="#e5a93c" stroke-width="2" stroke-dasharray="3 5"/>
+                <g fill="#e5a93c" opacity="0.45">
+                    <circle cx="155" cy="165" r="6"/><circle cx="145" cy="185" r="7"/><circle cx="148" cy="208" r="6"/>
+                    <circle cx="160" cy="228" r="6"/><circle cx="245" cy="165" r="6"/><circle cx="255" cy="185" r="7"/>
+                    <circle cx="252" cy="208" r="6"/><circle cx="240" cy="228" r="6"/><circle cx="180" cy="145" r="5"/>
+                    <circle cx="220" cy="145" r="5"/><circle cx="180" cy="255" r="5"/><circle cx="220" cy="255" r="5"/>
+                </g>
+                <g stroke="#0d4a25" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="200" cy="142" r="14" fill="#e5a93c"/>
+                    <line x1="200" y1="156" x2="200" y2="255"/>
+                    <line x1="172" y1="176" x2="228" y2="176"/>
+                    <path d="M 142,212 C 142,272 258,272 258,212" stroke="#e5a93c" stroke-width="14"/>
+                    <path d="M 142,212 C 142,272 258,272 258,212" stroke="#0d4a25" stroke-width="7"/>
+                    <polygon points="142,202 130,220 154,220" fill="#0d4a25"/>
+                    <polygon points="258,202 246,220 270,220" fill="#0d4a25"/>
+                    <line x1="262" y1="146" x2="152" y2="252" stroke="#0d4a25" stroke-width="8"/>
+                    <path d="M 152,252 L 130,258 L 146,268 Z" fill="#0d4a25"/>
+                </g>
+                <path id="${uidPrefix}-top" d="M 65,180 A 138,138 0 0,1 335,180" fill="none"/>
+                <text font-family="Cinzel, Georgia, serif" font-weight="800" font-size="44" fill="#e5a93c" text-anchor="middle" letter-spacing="2">
+                    <textPath href="#${uidPrefix}-top" startOffset="50%">JoMybs</textPath>
+                </text>
+                <path id="${uidPrefix}-bot" d="M 75,215 A 132,132 0 0,0 325,215" fill="none"/>
+                <text font-family="Cinzel, Georgia, serif" font-weight="800" font-size="44" fill="#e5a93c" text-anchor="middle" letter-spacing="4">
+                    <textPath href="#${uidPrefix}-bot" startOffset="50%">GOLF</textPath>
+                </text>
+            </svg>`;
+        }
+
+        const DEFAULT_STORY = `Founded in January 2024 at Cullinan Golf Club, the JoMybs Invitational began as a spirited gathering of family and close friends united by a shared passion for golf, camaraderie, and friendly competition.\n\nWhat started as a single day on the fairways quickly grew into a celebrated tradition—combining an individual Net Stroke Play championship with the fiercely contested KDK Cup, where the Yellow Team and Green Team battle across three 6-hole match play formats for ultimate bragging rights.\n\nWhether chasing a career-low round, sinking a clutch putt on the 18th green, or sharing stories in the clubhouse afterward, the JoMybs Invitational stands for integrity, family, and unforgettable memories on the course.`;
+
+        // Complete Historical Archives (05/01/2024, 06/01/2025, 26/10/2025)
+        const INITIAL_ARCHIVES = [
+            {
+                id: "2024-01-05",
+                date: "05/01/2024",
+                name: "JoMybs Invitational 2024",
+                course: "Cullinan Golf Club",
+                par: 72,
+                winner: "Bernadine Nel",
+                leaderboard: [
+                    { rank: 1, name: "Bernadine Nel", hcp: 38, front9: 46, back9: 49, gross: 95, net: 57, toPar: -15 },
+                    { rank: 2, name: "Piet Vanzyl", hcp: 21, front9: 41, back9: 43, gross: 84, net: 63, toPar: -9 },
+                    { rank: 3, name: "Pieter Myburgh", hcp: 24, front9: 44, back9: 45, gross: 89, net: 65, toPar: -7 },
+                    { rank: 4, name: "Roelf Krebs", hcp: 17, front9: 41, back9: 42, gross: 83, net: 66, toPar: -6 },
+                    { rank: 5, name: "Johann Myburgh", hcp: 12, front9: 39, back9: 40, gross: 79, net: 67, toPar: -5 },
+                    { rank: 6, name: "Andre Van Zyl", hcp: 23, front9: 45, back9: 45, gross: 90, net: 67, toPar: -5 },
+                    { rank: 7, name: "Damian Dunford", hcp: 7, front9: 37, back9: 39, gross: 76, net: 69, toPar: -3 },
+                    { rank: 8, name: "Stefan Nel", hcp: 8, front9: 39, back9: 39, gross: 78, net: 70, toPar: -2 },
+                    { rank: 9, name: "Anemarie Pretorius", hcp: 44, front9: 58, back9: 58, gross: 116, net: 72, toPar: 0 },
+                    { rank: 10, name: "Wayne Niemann", hcp: 32, front9: 52, back9: 53, gross: 105, net: 73, toPar: 1 },
+                    { rank: 11, name: "Joshua Myburgh", hcp: 52, front9: 63, back9: 63, gross: 126, net: 74, toPar: 2 },
+                    { rank: 12, name: "Ian Corbett", hcp: 8, front9: 41, back9: 42, gross: 83, net: 75, toPar: 3 },
+                    { rank: 13, name: "Gill Myburgh", hcp: 29, front9: 51, back9: 53, gross: 104, net: 75, toPar: 3 },
+                    { rank: 14, name: "Jennifer Myburgh", hcp: 43, front9: 59, back9: 59, gross: 118, net: 75, toPar: 3 }
+                ]
+            },
+            {
+                id: "2025-01-06",
+                date: "06/01/2025",
+                name: "JoMybs Invitational 2025 (Summer)",
+                course: "Cullinan Golf Club",
+                par: 72,
+                winner: "Gill Myburgh",
+                leaderboard: [
+                    { rank: 1, name: "Gill Myburgh", hcp: 32, front9: 44, back9: 47, gross: 91, net: 59, toPar: -13 },
+                    { rank: 2, name: "Johann Myburgh", hcp: 12, front9: 39, back9: 39, gross: 78, net: 66, toPar: -6 },
+                    { rank: 3, name: "Jennifer Myburgh", hcp: 46, front9: 55, back9: 57, gross: 112, net: 66, toPar: -6 },
+                    { rank: 4, name: "Joshua Myburgh", hcp: 54, front9: 60, back9: 60, gross: 120, net: 66, toPar: -6 },
+                    { rank: 5, name: "Stefan Nel", hcp: 8, front9: 38, back9: 38, gross: 76, net: 68, toPar: -4 },
+                    { rank: 6, name: "Nicolaas Pretorius", hcp: 13, front9: 40, back9: 41, gross: 81, net: 68, toPar: -4 },
+                    { rank: 7, name: "Ian Corbett", hcp: 8, front9: 39, back9: 39, gross: 78, net: 70, toPar: -2 },
+                    { rank: 8, name: "Luke Warren", hcp: 30, front9: 50, back9: 50, gross: 100, net: 70, toPar: -2 },
+                    { rank: 9, name: "Piet Vanzyl", hcp: 18, front9: 45, back9: 46, gross: 91, net: 73, toPar: 1 },
+                    { rank: 10, name: "Kurt Wenhold", hcp: 18, front9: 46, back9: 46, gross: 92, net: 74, toPar: 2 },
+                    { rank: 11, name: "Roelf Vd Merwe", hcp: 19, front9: 46, back9: 47, gross: 93, net: 74, toPar: 2 },
+                    { rank: 12, name: "Pieter Myburgh", hcp: 24, front9: 50, back9: 51, gross: 101, net: 77, toPar: 5 },
+                    { rank: 13, name: "Eugene Espag", hcp: 11, front9: 44, back9: 45, gross: 89, net: 78, toPar: 6 },
+                    { rank: 14, name: "Andre Van Zyl", hcp: 22, front9: 50, back9: 50, gross: 100, net: 78, toPar: 6 },
+                    { rank: 15, name: "Bernadine Nel", hcp: 35, front9: 57, back9: 57, gross: 114, net: 79, toPar: 7 },
+                    { rank: 16, name: "Lee Warren", hcp: 22, front9: 51, back9: 52, gross: 103, net: 81, toPar: 9 }
+                ]
+            },
+            {
+                id: "2025-10-26",
+                date: "26/10/2025",
+                name: "JoMybs Invitational 2025 (Spring)",
+                course: "Cullinan Golf Club",
+                par: 72,
+                winner: "Daan Van Den Berg",
+                leaderboard: [
+                    { rank: 1, name: "Daan Van Den Berg", hcp: 27, front9: 41, back9: 44, gross: 85, net: 58, toPar: -14 },
+                    { rank: 2, name: "Bernadine Nel", hcp: 36, front9: 47, back9: 51, gross: 98, net: 62, toPar: -10 },
+                    { rank: 3, name: "Stefan Nel", hcp: 7, front9: 34, back9: 36, gross: 70, net: 63, toPar: -9 },
+                    { rank: 4, name: "Lee Warren", hcp: 25, front9: 44, back9: 44, gross: 88, net: 63, toPar: -9 },
+                    { rank: 5, name: "Johann Myburgh", hcp: 11, front9: 37, back9: 38, gross: 75, net: 64, toPar: -8 },
+                    { rank: 6, name: "Jennifer Myburgh", hcp: 42, front9: 53, back9: 56, gross: 109, net: 67, toPar: -5 },
+                    { rank: 7, name: "Gerrit Otto", hcp: 14, front9: 40, back9: 42, gross: 82, net: 68, toPar: -4 },
+                    { rank: 8, name: "Kelso Hannay", hcp: 2, front9: 34, back9: 36, gross: 70, net: 68, toPar: -4 },
+                    { rank: 9, name: "Koos De Klerk", hcp: 34, front9: 51, back9: 53, gross: 104, net: 70, toPar: -2 },
+                    { rank: 10, name: "Shona Hendriks", hcp: 30, front9: 49, back9: 51, gross: 100, net: 70, toPar: -2 },
+                    { rank: 11, name: "Pieter Myburgh", hcp: 26, front9: 48, back9: 48, gross: 96, net: 70, toPar: -2 },
+                    { rank: 12, name: "Jacques Rudolph", hcp: 10, front9: 40, back9: 41, gross: 81, net: 71, toPar: -1 },
+                    { rank: 13, name: "Sakkie De Klerk", hcp: 30, front9: 50, back9: 51, gross: 101, net: 71, toPar: -1 },
+                    { rank: 14, name: "Charonike Nel", hcp: 42, front9: 56, back9: 57, gross: 113, net: 71, toPar: -1 },
+                    { rank: 15, name: "Gill Myburgh", hcp: 29, front9: 47, back9: 53, gross: 100, net: 71, toPar: -1 },
+                    { rank: 16, name: "Andre Van Zyl", hcp: 24, front9: 46, back9: 49, gross: 95, net: 71, toPar: -1 },
+                    { rank: 17, name: "Piet Vanzyl", hcp: 19, front9: 43, back9: 49, gross: 92, net: 73, toPar: 1 },
+                    { rank: 18, name: "Peet De Klerk", hcp: 23, front9: 48, back9: 48, gross: 96, net: 73, toPar: 1 },
+                    { rank: 19, name: "Joshua Myburgh", hcp: 46, front9: 60, back9: 61, gross: 121, net: 75, toPar: 3 },
+                    { rank: 20, name: "Luke Warren", hcp: 28, front9: 53, back9: 54, gross: 107, net: 79, toPar: 7 }
+                ]
+            }
+        ];
+
+        const DEFAULT_PARS = [4, 4, 3, 4, 5, 4,  3, 5, 4, 4, 4, 3,  4, 5, 4, 3, 5, 4];
+        const DEFAULT_SIS  = [7, 13, 17, 3, 1, 11, 15, 5, 9, 8, 2, 18, 10, 4, 12, 16, 6, 14];
+
+        function createDefaultState() {
+            return {
+                story: DEFAULT_STORY,
+                meta: {
+                    title: "JoMybs Invitational",
+                    venue: "Cullinan Golf Club",
+                    date: "2026-10-25",
+                    fieldSize: 20,
+                    numHoles: 18,
+                    pars: [...DEFAULT_PARS],
+                    sis: [...DEFAULT_SIS]
+                },
+                players: [
+                    // Match 1
+                    { id: "p-1", name: "Johann Myburgh", hcp: 11, team: "Yellow", match: 1, scores: Array(18).fill(null) },
+                    { id: "p-2", name: "Bernadine Nel", hcp: 35, team: "Yellow", match: 1, scores: Array(18).fill(null) },
+                    { id: "p-3", name: "Stefan Nel", hcp: 7, team: "Green", match: 1, scores: Array(18).fill(null) },
+                    { id: "p-4", name: "Gill Myburgh", hcp: 29, team: "Green", match: 1, scores: Array(18).fill(null) },
+                    // Match 2
+                    { id: "p-5", name: "Ian Corbett", hcp: 8, team: "Yellow", match: 2, scores: Array(18).fill(null) },
+                    { id: "p-6", name: "Pieter Myburgh", hcp: 25, team: "Yellow", match: 2, scores: Array(18).fill(null) },
+                    { id: "p-7", name: "Piet Vanzyl", hcp: 19, team: "Green", match: 2, scores: Array(18).fill(null) },
+                    { id: "p-8", name: "Daan Van Den Berg", hcp: 25, team: "Green", match: 2, scores: Array(18).fill(null) },
+                    // Match 3
+                    { id: "p-9", name: "Damian Dunford", hcp: 7, team: "Yellow", match: 3, scores: Array(18).fill(null) },
+                    { id: "p-10", name: "Jennifer Myburgh", hcp: 42, team: "Yellow", match: 3, scores: Array(18).fill(null) },
+                    { id: "p-11", name: "Andre Van Zyl", hcp: 23, team: "Green", match: 3, scores: Array(18).fill(null) },
+                    { id: "p-12", name: "Joshua Myburgh", hcp: 46, team: "Green", match: 3, scores: Array(18).fill(null) },
+                    // Match 4
+                    { id: "p-13", name: "Kelso Hannay", hcp: 2, team: "Yellow", match: 4, scores: Array(18).fill(null) },
+                    { id: "p-14", name: "Lee Warren", hcp: 24, team: "Yellow", match: 4, scores: Array(18).fill(null) },
+                    { id: "p-15", name: "Gerrit Otto", hcp: 14, team: "Green", match: 4, scores: Array(18).fill(null) },
+                    { id: "p-16", name: "Luke Warren", hcp: 28, team: "Green", match: 4, scores: Array(18).fill(null) },
+                    // Match 5
+                    { id: "p-17", name: "Jacques Rudolph", hcp: 10, team: "Yellow", match: 5, scores: Array(18).fill(null) },
+                    { id: "p-18", name: "Koos De Klerk", hcp: 34, team: "Yellow", match: 5, scores: Array(18).fill(null) },
+                    { id: "p-19", name: "Nicolaas Pretorius", hcp: 13, team: "Green", match: 5, scores: Array(18).fill(null) },
+                    { id: "p-20", name: "Shona Hendriks", hcp: 30, team: "Green", match: 5, scores: Array(18).fill(null) }
+                ],
+                archives: JSON.parse(JSON.stringify(INITIAL_ARCHIVES)),
+                media: [
+                    {
+                        id: "m-1",
+                        type: "image",
+                        url: "https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=800&q=80",
+                        caption: "Morning Tee-Off at Cullinan Golf Club • JoMybs Invitational"
+                    },
+                    {
+                        id: "m-2",
+                        type: "image",
+                        url: "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80",
+                        caption: "Championship Fairways & The KDK Cup Battle"
+                    }
+                ]
+            };
+        }
+
+        let state = loadState();
+        let activeArchiveId = state.archives[0]?.id || "2024-01-05";
+        let activeKdkFilter = "all";
+        let isAdminUnlocked = false;
+        let pastPars = [...DEFAULT_PARS];
+        let pastSis = [...DEFAULT_SIS];
+        let pastStagedPlayers = [];
+        let fbApp = null, fbDb = null, fbAuth = null, currentUser = null, cloudAppId = "jomybs-invitational";
+        let fbSync = { enabled: false, ready: false };
+
+        function loadState() {
+            return createDefaultState();
+        }
+
+        function persistState() {
+            if (fbSync.enabled && typeof window._pushCloudState === "function") {
+                window._pushCloudState(state);
+            }
+        }
+
+        function openAuthModal() {
+            document.getElementById("auth-modal").classList.remove("hidden");
+            updateAuthUI();
+        }
+
+        function closeAuthModal() {
+            document.getElementById("auth-modal").classList.add("hidden");
+        }
+
+        function updateAuthUI() {
+            const label = document.getElementById("auth-header-label");
+            const signedInPanel = document.getElementById("auth-signed-in-panel");
+            const signedOutPanel = document.getElementById("auth-signed-out-panel");
+            const userDisplay = document.getElementById("auth-user-display");
+            const userRoleBadge = document.getElementById("auth-user-role-badge");
+            const uidEl = document.getElementById("auth-user-id-full");
+
+            if (currentUser && !currentUser.isAnonymous) {
+                const display = currentUser.displayName || currentUser.email || "Signed In";
+                if (label) label.innerText = display.split("@")[0].slice(0, 12);
+                if (signedInPanel) signedInPanel.classList.remove("hidden");
+                if (signedOutPanel) signedOutPanel.classList.add("hidden");
+                if (userDisplay) userDisplay.innerText = display;
+                if (uidEl) uidEl.innerText = currentUser.uid;
+            } else if (currentUser && currentUser.isAnonymous) {
+                if (label) label.innerText = "Guest • Sign In";
+                if (signedInPanel) signedInPanel.classList.add("hidden");
+                if (signedOutPanel) signedOutPanel.classList.remove("hidden");
+                if (uidEl) uidEl.innerText = currentUser.uid;
+            } else {
+                if (label) label.innerText = "Sign In";
+                if (signedInPanel) signedInPanel.classList.add("hidden");
+                if (signedOutPanel) signedOutPanel.classList.remove("hidden");
+            }
+
+            if (userRoleBadge) {
+                if (isAdminUnlocked) {
+                    userRoleBadge.innerText = "Organizer / Admin";
+                    userRoleBadge.className = "px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/50 font-bold text-[10px]";
+                } else {
+                    userRoleBadge.innerText = "Player / Spectator";
+                    userRoleBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-700/50 font-bold text-[10px]";
+                }
+            }
+        }
+
+        function setCloudSyncStatus(statusText, dotColorClass) {
+            const txt = document.getElementById("cloud-sync-text");
+            const dot = document.getElementById("cloud-sync-dot");
+            if (txt) txt.innerText = statusText;
+            if (dot) dot.className = `w-2 h-2 mr-1.5 rounded-full ${dotColorClass}`;
+        }
+
+        function refreshActiveView() {
+            updateHeaderBranding();
+            renderHome();
+            populateScorecardMatchDropdown();
+            const scView = document.getElementById("view-scorecard");
+            if (scView && !scView.classList.contains("hidden")) renderScorecard();
+            const lbView = document.getElementById("view-leaderboard");
+            if (lbView && !lbView.classList.contains("hidden")) renderLeaderboard();
+            const kdkView = document.getElementById("view-kdk");
+            if (kdkView && !kdkView.classList.contains("hidden")) renderKdkCup();
+            const archView = document.getElementById("view-archives");
+            if (archView && !archView.classList.contains("hidden")) renderArchives();
+            const recView = document.getElementById("view-records");
+            if (recView && !recView.classList.contains("hidden")) renderRecordsAndBios();
+            const mediaView = document.getElementById("view-media");
+            if (mediaView && !mediaView.classList.contains("hidden")) renderMediaGallery();
+            const adminView = document.getElementById("view-admin");
+            if (adminView && !adminView.classList.contains("hidden") && isAdminUnlocked) renderAdminSetup();
+        }
+                }
+            } catch (e) {
+                console.warn("LocalStorage unavailable, using memory state.");
+            }
+            return createDefaultState();
+        }
+
+        function persistState() {
+            try {
+                localStorage.setItem("jomybs_pwa_v5", JSON.stringify(state));
+            } catch (e) {
+                console.warn("Storage quota exceeded.");
+            }
+        }
+
+        function showToast(message) {
+            const el = document.getElementById("toast-notification");
+            document.getElementById("toast-text").innerText = message;
+            el.classList.remove("hidden");
+            clearTimeout(window._toastTimeout);
+            window._toastTimeout = setTimeout(() => el.classList.add("hidden"), 2800);
+        }
+
+        // ================= NAVIGATION =================
+        function switchTab(tabKey) {
+            document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+            document.querySelectorAll(".nav-tab-item").forEach(b => {
+                b.classList.remove("bg-gold-500", "text-augusta-950", "font-bold", "shadow");
+                b.classList.add("text-slate-300", "hover:bg-augusta-800");
+            });
+
+            const viewEl = document.getElementById("view-" + tabKey);
+            if (viewEl) viewEl.classList.remove("hidden");
+
+            const navBtn = document.getElementById("nav-" + tabKey);
+            if (navBtn) {
+                navBtn.classList.remove("text-slate-300", "hover:bg-augusta-800");
+                navBtn.classList.add("bg-gold-500", "text-augusta-950", "font-bold", "shadow");
+            }
+
+            if (tabKey === "home") renderHome();
+            if (tabKey === "scorecard") {
+                populateScorecardMatchDropdown();
+                renderScorecard();
+            }
+            if (tabKey === "leaderboard") renderLeaderboard();
+            if (tabKey === "kdk") renderKdkCup();
+            if (tabKey === "archives") renderArchives();
+            if (tabKey === "records") renderRecordsAndBios();
+            if (tabKey === "media") renderMediaGallery();
+            if (tabKey === "admin" && isAdminUnlocked) renderAdminSetup();
+        }
+
+        function updateHeaderBranding() {
+            const parts = state.meta.title.split(" ");
+            const first = parts[0] || "JoMybs";
+            const rest = parts.slice(1).join(" ") || "Invitational";
+            document.getElementById("header-tourn-title").innerHTML = `${first} <span class="gold-text-grad">${rest}</span>`;
+            document.getElementById("header-tourn-sub").innerText = `${state.meta.venue} • The KDK Cup`;
+        }
+
+        // ================= TAB 1: HOME =================
+        function renderHome() {
+            document.getElementById("home-story-display").innerText = state.story;
+            const fieldEl = document.getElementById("home-active-field");
+            if (fieldEl) fieldEl.innerText = String(state.players.length);
+
+            const groups = getMatchGroups().filter(g => g.yellow.length > 0 && g.green.length > 0);
+            let totalY = 0, totalG = 0;
+            groups.forEach(g => {
+                const res = computeMatchFivePoints(g);
+                totalY += res.yPts;
+                totalG += res.gPts;
+            });
+            const yEl = document.getElementById("home-kdk-yellow");
+            const gEl = document.getElementById("home-kdk-green");
+            if (yEl) yEl.innerText = totalY.toFixed(1);
+            if (gEl) gEl.innerText = totalG.toFixed(1);
+        }
+
+        function toggleHomeStoryEdit() {
+            document.getElementById("home-story-display").classList.add("hidden");
+            document.getElementById("home-story-editor").classList.remove("hidden");
+            document.getElementById("home-story-textarea").value = state.story;
+        }
+
+        function cancelHomeStoryEdit() {
+            document.getElementById("home-story-editor").classList.add("hidden");
+            document.getElementById("home-story-display").classList.remove("hidden");
+        }
+
+        function saveHomeStory() {
+            const val = document.getElementById("home-story-textarea").value.trim();
+            if (val) {
+                state.story = val;
+                persistState();
+                renderHome();
+                showToast("Tournament story saved!");
+            }
+            cancelHomeStoryEdit();
+        }
+
+        // ================= HANDICAP & MATCH ENGINE =================
+        function getStrokesReceivedOnHole(hcp, holeIdx) {
+            const numHoles = parseInt(state.meta.numHoles, 10) || 18;
+            const si = parseInt(state.meta.sis[holeIdx], 10) || (holeIdx + 1);
+            if (hcp <= 0) return 0;
+            const effectiveHcp = numHoles === 9 ? Math.round(hcp / 2) : hcp;
+            const base = Math.floor(effectiveHcp / numHoles);
+            const rem = effectiveHcp % numHoles;
+            const normalizedSi = numHoles === 9 ? ((si - 1) % 9) + 1 : si;
+            return base + (normalizedSi <= rem ? 1 : 0);
+        }
+
+        function getNetForHole(gross, hcp, holeIdx) {
+            if (gross === null || gross === undefined || gross === "") return null;
+            return parseInt(gross, 10) - getStrokesReceivedOnHole(hcp, holeIdx);
+        }
+
+        function getMatchGroups() {
+            const numMatches = Math.max(1, Math.floor((parseInt(state.meta.fieldSize, 10) || 20) / 4));
+            const existingNums = state.players.map(p => parseInt(p.match, 10));
+            const maxMatch = Math.max(numMatches, ...existingNums, 1);
+
+            const groups = [];
+            for (let m = 1; m <= maxMatch; m++) {
+                const members = state.players.filter(p => parseInt(p.match, 10) === m);
+                const yellow = members.filter(p => p.team === "Yellow").sort((a, b) => a.hcp - b.hcp);
+                const green = members.filter(p => p.team === "Green").sort((a, b) => a.hcp - b.hcp);
+                groups.push({ matchNum: m, members, yellow, green });
+            }
+            return groups;
+        }
+
+        function evaluateSegmentMatch(yellowArr, greenArr, startHole, endHole, isBetterball) {
+            const maxHole = Math.min(endHole, (parseInt(state.meta.numHoles, 10) || 18) - 1);
+            if (startHole > maxHole || yellowArr.length === 0 || greenArr.length === 0) {
+                return { yellowPts: 0.5, greenPts: 0.5, status: "AS (Awaiting)", played: 0 };
+            }
+
+            let diff = 0;
+            let played = 0;
+
+            for (let h = startHole; h <= maxHole; h++) {
+                let yBest = null;
+                let gBest = null;
+
+                if (isBetterball) {
+                    const yNets = yellowArr.map(p => getNetForHole(p.scores[h], p.hcp, h)).filter(v => v !== null);
+                    const gNets = greenArr.map(p => getNetForHole(p.scores[h], p.hcp, h)).filter(v => v !== null);
+                    if (yNets.length > 0 && gNets.length > 0) {
+                        yBest = Math.min(...yNets);
+                        gBest = Math.min(...gNets);
+                    }
+                } else {
+                    yBest = getNetForHole(yellowArr[0].scores[h], yellowArr[0].hcp, h);
+                    gBest = getNetForHole(greenArr[0].scores[h], greenArr[0].hcp, h);
+                }
+
+                if (yBest !== null && gBest !== null) {
+                    played++;
+                    if (yBest < gBest) diff++;
+                    else if (gBest < yBest) diff--;
+                }
+            }
+
+            if (played === 0) {
+                return { yellowPts: 0.5, greenPts: 0.5, status: "All Square", played: 0 };
+            }
+
+            const totalSegHoles = (maxHole - startHole) + 1;
+            const finished = played >= totalSegHoles;
+
+            if (diff > 0) {
+                return {
+                    yellowPts: 1.0,
+                    greenPts: 0.0,
+                    status: finished ? `Yellow Won ${diff} UP` : `Yellow ${diff} UP`,
+                    played
+                };
+            } else if (diff < 0) {
+                const abs = Math.abs(diff);
+                return {
+                    yellowPts: 0.0,
+                    greenPts: 1.0,
+                    status: finished ? `Green Won ${abs} UP` : `Green ${abs} UP`,
+                    played
+                };
+            }
+            return {
+                yellowPts: 0.5,
+                greenPts: 0.5,
+                status: finished ? "Halved (0.5)" : "All Square",
+                played
+            };
+        }
+
+        function computeMatchFivePoints(group) {
+            const yLow = group.yellow[0] ? [group.yellow[0]] : [];
+            const yHigh = group.yellow[1] ? [group.yellow[1]] : yLow;
+            const gLow = group.green[0] ? [group.green[0]] : [];
+            const gHigh = group.green[1] ? [group.green[1]] : gLow;
+
+            const s1 = evaluateSegmentMatch(group.yellow, group.green, 0, 5, true);
+            const s2a = evaluateSegmentMatch(yLow, gHigh, 6, 11, false);
+            const s2b = evaluateSegmentMatch(yHigh, gLow, 6, 11, false);
+            const s3a = evaluateSegmentMatch(yLow, gLow, 12, 17, false);
+            const s3b = evaluateSegmentMatch(yHigh, gHigh, 12, 17, false);
+
+            const yPts = s1.yellowPts + s2a.yellowPts + s2b.yellowPts + s3a.yellowPts + s3b.yellowPts;
+            const gPts = s1.greenPts + s2a.greenPts + s2b.greenPts + s3a.greenPts + s3b.greenPts;
+
+            return { s1, s2a, s2b, s3a, s3b, yPts, gPts, yLow, yHigh, gLow, gHigh };
+        }
+
+        // ================= TAB 2: SCORECARD =================
+        function populateScorecardMatchDropdown() {
+            const select = document.getElementById("sc-match-dropdown");
+            const prev = select.value;
+            const allGroups = getMatchGroups();
+            const matchOptions = allGroups.slice(0, 6);
+            select.innerHTML = matchOptions.map(g => {
+                const names = g.members.length > 0 ? g.members.map(m => m.name.split(" ")[0]).join(", ") : "Open";
+                return `<option value="${g.matchNum}">Match ${g.matchNum} (${names})</option>`;
+            }).join("");
+            if (prev && matchOptions.some(g => String(g.matchNum) === String(prev))) {
+                select.value = prev;
+            }
+        }
+
+        function renderScorecard() {
+            const select = document.getElementById("sc-match-dropdown");
+            const groups = getMatchGroups();
+            const mNum = parseInt(select.value, 10) || 1;
+            const group = groups.find(g => g.matchNum === mNum) || groups[0];
+
+            const slots = [
+                group.yellow[0] || null,
+                group.yellow[1] || null,
+                group.green[0] || null,
+                group.green[1] || null
+            ];
+            const used = new Set(slots.filter(Boolean).map(p => p.id));
+            const rest = group.members.filter(p => !used.has(p.id));
+            for (let i = 0; i < 4 && rest.length > 0; i++) {
+                if (!slots[i]) slots[i] = rest.shift();
+            }
+
+            // Player Cards: Name, HCP, Yellow/Green Team
+            const cardsContainer = document.getElementById("sc-players-header-cards");
+            cardsContainer.innerHTML = slots.map((p, idx) => {
+                if (!p) {
+                    return `<div class="bg-[#0b130e] border border-augusta-800 rounded-xl p-3 text-center text-xs text-slate-500">Slot ${idx + 1}: Open</div>`;
+                }
+                const isYellow = p.team === "Yellow";
+                const borderCls = isYellow ? "border-yellow-500/40 bg-yellow-950/20" : "border-emerald-500/40 bg-emerald-950/20";
+                const badgeCls = isYellow ? "bg-yellow-500/20 text-yellow-400" : "bg-emerald-500/20 text-emerald-400";
+                return `
+                    <div class="border ${borderCls} rounded-xl p-3 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${badgeCls}">${p.team} Team</span>
+                            <span class="text-[11px] font-bold text-gold-400">HCP ${p.hcp}</span>
+                        </div>
+                        <p class="font-bold text-white text-xs sm:text-sm mt-1.5 truncate">${p.name}</p>
+                    </div>
+                `;
+            }).join("");
+
+            // Live 4-Ball KDK Results ABOVE Scorecard
+            const kdk = computeMatchFivePoints(group);
+            document.getElementById("sc-kdk-group-tally").innerText = `Yellow ${kdk.yPts.toFixed(1)} – ${kdk.gPts.toFixed(1)} Green`;
+
+            const kdkCards = [
+                { label: "Holes 1–6 • Betterball", status: kdk.s1.status },
+                { label: "Holes 7–12 • Low Y vs High G", status: kdk.s2a.status },
+                { label: "Holes 7–12 • High Y vs Low G", status: kdk.s2b.status },
+                { label: "Holes 13–18 • Low Y vs Low G", status: kdk.s3a.status },
+                { label: "Holes 13–18 • High Y vs High G", status: kdk.s3b.status }
+            ];
+            document.getElementById("sc-kdk-top-results").innerHTML = kdkCards.map(c => `
+                <div class="bg-[#142219] border border-augusta-800 rounded-lg p-2.5">
+                    <span class="text-[10px] text-slate-400 font-semibold block">${c.label}</span>
+                    <span class="text-xs font-extrabold text-gold-400 mt-0.5 block">${c.status}</span>
+                </div>
+            `).join("");
+
+            slots.forEach((p, idx) => {
+                const th = document.getElementById(`sc-col-p${idx + 1}`);
+                if (p) {
+                    const txtColor = p.team === "Yellow" ? "text-yellow-400" : "text-emerald-400";
+                    th.className = `py-2.5 px-2 border-l border-augusta-800 min-w-[100px] ${txtColor}`;
+                    th.innerHTML = `<span class="block truncate max-w-[94px] mx-auto">${p.name.split(" ")[0]}</span><span class="text-[10px] text-slate-400 font-normal">HCP ${p.hcp}</span>`;
+                } else {
+                    th.className = "py-2.5 px-2 border-l border-augusta-800 min-w-[100px] text-slate-600";
+                    th.innerHTML = "Empty";
+                }
+            });
+
+            const numHoles = parseInt(state.meta.numHoles, 10) || 18;
+            const sections = numHoles === 9
+                ? [{ title: "Holes 1–6 • Betterball", start: 0, end: 5 }, { title: "Holes 7–9 • Closing Stretch", start: 6, end: 8 }]
+                : [
+                    { title: "Holes 1–6 • Session 1 (Betterball)", start: 0, end: 5 },
+                    { title: "Holes 7–12 • Session 2 (Crossed)", start: 6, end: 11 },
+                    { title: "Holes 13–18 • Session 3 (Direct)", start: 12, end: 17 }
+                ];
+
+            let tbodyHtml = "";
+            let totalCoursePar = 0;
+            const totalGross = [0, 0, 0, 0];
+            const totalNet = [0, 0, 0, 0];
+            const holesScoredCount = [0, 0, 0, 0];
+
+            sections.forEach(sec => {
+                tbodyHtml += `
+                    <tr class="bg-[#0b130e] text-gold-400 font-crest font-bold text-left border-t-2 border-augusta-700">
+                        <td colspan="7" class="py-2 px-3 text-[11px] tracking-wider">
+                            <i class="fa-solid fa-flag text-gold-500 mr-1.5"></i> ${sec.title}
+                        </td>
+                    </tr>
+                `;
+
+                let secPar = 0;
+                const secGross = [0, 0, 0, 0];
+                const secNet = [0, 0, 0, 0];
+                const secPlayed = [0, 0, 0, 0];
+
+                for (let h = sec.start; h <= sec.end; h++) {
+                    const par = parseInt(state.meta.pars[h], 10) || 4;
+                    const si = parseInt(state.meta.sis[h], 10) || (h + 1);
+                    secPar += par;
+                    totalCoursePar += par;
+
+                    const cells = slots.map((p, idx) => {
+                        if (!p) return `<td class="p-1.5 border-l border-augusta-800 text-slate-600">-</td>`;
+
+                        const rawVal = p.scores[h];
+                        const hasVal = rawVal !== null && rawVal !== "" && rawVal !== undefined;
+                        const grossNum = hasVal ? parseInt(rawVal, 10) : null;
+                        const netNum = hasVal ? getNetForHole(grossNum, p.hcp, h) : null;
+
+                        if (hasVal) {
+                            secGross[idx] += grossNum;
+                            secNet[idx] += netNum;
+                            secPlayed[idx]++;
+                            totalGross[idx] += grossNum;
+                            totalNet[idx] += netNum;
+                            holesScoredCount[idx]++;
+                        }
+
+                        const strokes = getStrokesReceivedOnHole(p.hcp, h);
+                        const dots = strokes > 0 ? `<span class="text-[9px] text-gold-400 block leading-none mt-0.5">${"•".repeat(strokes)}</span>` : "";
+
+                        let optionsHtml = `<option value="" ${!hasVal ? "selected" : ""}>-</option>`;
+                        for (let s = 0; s <= 9; s++) {
+                            optionsHtml += `<option value="${s}" ${grossNum === s ? "selected" : ""}>${s}</option>`;
+                        }
+
+                        const netBracket = hasVal
+                            ? `<span class="text-xs font-extrabold text-gold-400 ml-1">(${netNum})</span>`
+                            : `<span class="text-[11px] text-slate-600 ml-1">(-)</span>`;
+
+                        return `
+                            <td class="p-1.5 border-l border-augusta-800">
+                                <div class="inline-flex items-center justify-center">
+                                    <select onchange="onScoreSelectChange('${p.id}', ${h}, this.value)" class="hole-score-select w-11 h-8 text-center bg-[#0b130e] text-white font-bold rounded-lg border border-augusta-700 focus:border-gold-500 outline-none text-xs">
+                                        ${optionsHtml}
+                                    </select>
+                                    ${netBracket}
+                                </div>
+                                ${dots}
+                            </td>
+                        `;
+                    }).join("");
+
+                    tbodyHtml += `
+                        <tr class="hover:bg-augusta-800/30">
+                            <td class="py-2 px-3 text-left font-bold text-slate-200">Hole ${h + 1}</td>
+                            <td class="py-2 px-1 border-l border-augusta-800 text-slate-400 font-semibold">${par}</td>
+                            <td class="py-2 px-1 border-l border-augusta-800 text-slate-500 text-[11px]">${si}</td>
+                            ${cells}
+                        </tr>
+                    `;
+                }
+
+                tbodyHtml += `
+                    <tr class="bg-[#0e1912] font-bold text-xs border-b-2 border-augusta-700">
+                        <td class="py-2 px-3 text-left text-gold-400">Holes ${sec.start + 1}–${sec.end + 1}</td>
+                        <td class="py-2 px-1 border-l border-augusta-800 text-gold-400">${secPar}</td>
+                        <td class="py-2 px-1 border-l border-augusta-800 text-slate-500">-</td>
+                        ${slots.map((p, idx) => {
+                            if (!p) return `<td class="py-2 px-1 border-l border-augusta-800 text-slate-600">-</td>`;
+                            const clr = p.team === "Yellow" ? "text-yellow-400" : "text-emerald-400";
+                            const display = secPlayed[idx] > 0 ? `${secGross[idx]} (${secNet[idx]})` : "0 (0)";
+                            return `<td class="py-2 px-1 border-l border-augusta-800 ${clr}">${display}</td>`;
+                        }).join("")}
+                    </tr>
+                `;
+            });
+
+            tbodyHtml += `
+                <tr class="bg-[#0b130e] font-extrabold text-xs sm:text-sm border-t-2 border-gold-500/50">
+                    <td class="py-3 px-3 text-left text-white">TOTAL GROSS (NET)</td>
+                    <td class="py-3 px-1 border-l border-augusta-800 text-gold-400">${totalCoursePar}</td>
+                    <td class="py-3 px-1 border-l border-augusta-800 text-slate-500">-</td>
+                    ${slots.map((p, idx) => {
+                        if (!p) return `<td class="py-3 px-1 border-l border-augusta-800 text-slate-600">-</td>`;
+                        const display = holesScoredCount[idx] > 0
+                            ? `<span class="text-white">${totalGross[idx]}</span> <span class="text-gold-400">(${totalNet[idx]})</span>`
+                            : `<span class="text-slate-500">- (-)</span>`;
+                        return `<td class="py-3 px-1 border-l border-augusta-800">${display}</td>`;
+                    }).join("")}
+                </tr>
+            `;
+
+            document.getElementById("sc-tbody").innerHTML = tbodyHtml;
+        }
+
+        function onScoreSelectChange(playerId, holeIdx, val) {
+            const player = state.players.find(p => p.id === playerId);
+            if (!player) return;
+            player.scores[holeIdx] = val === "" ? null : parseInt(val, 10);
+            persistState();
+            renderScorecard();
+        }
+
+        // ================= TAB 3: LEADERBOARD =================
+        function computeLiveStandings() {
+            const numHoles = parseInt(state.meta.numHoles, 10) || 18;
+            return state.players.map(p => {
+                let thru = 0;
+                let gross = 0;
+                let net = 0;
+                let parPlayed = 0;
+
+                for (let h = 0; h < numHoles; h++) {
+                    const val = p.scores[h];
+                    if (val !== null && val !== "" && val !== undefined) {
+                        const g = parseInt(val, 10);
+                        thru++;
+                        gross += g;
+                        net += getNetForHole(g, p.hcp, h);
+                        parPlayed += parseInt(state.meta.pars[h], 10) || 4;
+                    }
+                }
+
+                return {
+                    ...p,
+                    thru,
+                    gross,
+                    net,
+                    grossToPar: thru > 0 ? gross - parPlayed : 0,
+                    netToPar: thru > 0 ? net - parPlayed : 0
+                };
+            });
+        }
+
+        function renderLeaderboard() {
+            const standings = computeLiveStandings();
+            const numHoles = parseInt(state.meta.numHoles, 10) || 18;
+            const totalPar = state.meta.pars.slice(0, numHoles).reduce((a, b) => a + (parseInt(b, 10) || 4), 0);
+            document.getElementById("lb-meta-pill").innerText = `${state.meta.venue} • Par ${totalPar}`;
+
+            const grossSorted = [...standings].sort((a, b) => {
+                if (a.thru === 0 && b.thru === 0) return a.hcp - b.hcp;
+                if (a.thru === 0) return 1;
+                if (b.thru === 0) return -1;
+                return a.grossToPar - b.grossToPar || a.gross - b.gross;
+            }).slice(0, 3);
+
+            const top3Container = document.getElementById("lb-top3-gross-grid");
+            if (grossSorted.length === 0) {
+                top3Container.innerHTML = `<div class="col-span-3 text-xs text-slate-400">No players registered in active tournament.</div>`;
+            } else {
+                top3Container.innerHTML = grossSorted.map((p, idx) => {
+                    const medalColors = ["text-gold-400 border-gold-500/50", "text-slate-300 border-slate-400/40", "text-amber-600 border-amber-700/40"];
+                    const toParStr = p.thru === 0 ? "E" : (p.grossToPar === 0 ? "E" : (p.grossToPar > 0 ? `+${p.grossToPar}` : `${p.grossToPar}`));
+                    return `
+                        <div class="bg-[#0b130e] border ${medalColors[idx]} rounded-xl p-3 flex items-center justify-between">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                <span class="font-crest text-lg font-extrabold ${medalColors[idx].split(' ')[0]}">#${idx + 1}</span>
+                                <div class="truncate">
+                                    <p class="font-bold text-white text-xs sm:text-sm truncate">${p.name}</p>
+                                    <span class="text-[10px] text-slate-400">Thru ${p.thru === 0 ? "-" : (p.thru === numHoles ? "F" : p.thru)} • HCP ${p.hcp}</span>
+                                </div>
+                            </div>
+                            <div class="text-right flex-shrink-0 pl-2">
+                                <span class="text-sm font-extrabold text-white block">${p.thru > 0 ? p.gross : "-"}</span>
+                                <span class="text-[11px] font-bold text-gold-400">${toParStr}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            const netSorted = [...standings].sort((a, b) => {
+                if (a.thru === 0 && b.thru === 0) return a.name.localeCompare(b.name);
+                if (a.thru === 0) return 1;
+                if (b.thru === 0) return -1;
+                return a.netToPar - b.netToPar || a.net - b.net;
+            });
+
+            const tbody = document.getElementById("lb-net-tbody");
+            tbody.innerHTML = netSorted.map((p, idx) => {
+                const teamPill = p.team === "Yellow"
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellow-950 text-yellow-400 border border-yellow-600/40">Yellow</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-600/40">Green</span>`;
+
+                const toParStr = p.thru === 0 ? "E" : (p.netToPar === 0 ? "E" : (p.netToPar > 0 ? `+${p.netToPar}` : `${p.netToPar}`));
+                const toParClr = p.netToPar < 0 ? "text-red-400" : (p.netToPar > 0 ? "text-slate-300" : "text-gold-400");
+
+                return `
+                    <tr class="hover:bg-augusta-800/30">
+                        <td class="py-3 px-3 text-center font-bold text-gold-400">${idx + 1}</td>
+                        <td class="py-3 px-3 font-bold text-white">${p.name}</td>
+                        <td class="py-3 px-3 text-center">${teamPill}</td>
+                        <td class="py-3 px-3 text-center text-slate-400">${p.hcp}</td>
+                        <td class="py-3 px-3 text-center text-slate-300 font-semibold">${p.thru === 0 ? "-" : (p.thru === numHoles ? "F" : p.thru)}</td>
+                        <td class="py-3 px-3 text-center text-slate-300">${p.thru > 0 ? p.gross : "-"}</td>
+                        <td class="py-3 px-3 text-center font-extrabold text-white">${p.thru > 0 ? p.net : "-"}</td>
+                        <td class="py-3 px-3 text-center font-extrabold ${toParClr}">${toParStr}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // ================= TAB 4: KDK CUP =================
+        function filterKdkSession(sessionKey, btn) {
+            activeKdkFilter = sessionKey;
+            document.querySelectorAll(".kdk-pill").forEach(b => {
+                b.classList.remove("bg-gold-500", "text-augusta-950", "font-bold", "shadow");
+                b.classList.add("bg-[#0b130e]", "border", "border-augusta-700", "text-slate-300", "font-semibold");
+            });
+            btn.classList.remove("bg-[#0b130e]", "border", "border-augusta-700", "text-slate-300", "font-semibold");
+            btn.classList.add("bg-gold-500", "text-augusta-950", "font-bold", "shadow");
+            renderKdkCup();
+        }
+
+        function renderKdkCup() {
+            const groups = getMatchGroups().filter(g => g.yellow.length > 0 && g.green.length > 0);
+            let totalYellow = 0;
+            let totalGreen = 0;
+
+            groups.forEach(g => {
+                const res = computeMatchFivePoints(g);
+                totalYellow += res.yPts;
+                totalGreen += res.gPts;
+            });
+
+            const totalAvailable = groups.length * 5.0;
+            const targetToWin = totalAvailable > 0 ? (totalAvailable / 2) + 0.5 : 0.5;
+
+            document.getElementById("kdk-win-target-text").innerText =
+                `Points to Win: ${targetToWin.toFixed(1)} Pts (${totalAvailable.toFixed(1)} Total Points Available)`;
+            document.getElementById("kdk-total-yellow").innerText = totalYellow.toFixed(1);
+            document.getElementById("kdk-total-green").innerText = totalGreen.toFixed(1);
+
+            const container = document.getElementById("kdk-sessions-container");
+            if (groups.length === 0) {
+                container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-[#0b130e] rounded-xl">No paired Yellow vs. Green matches configured yet.</div>`;
+                return;
+            }
+
+            let html = "";
+
+            if (activeKdkFilter === "all" || activeKdkFilter === "s1") {
+                html += `<div class="space-y-2.5">
+                    <h3 class="font-crest text-base font-bold text-gold-400 border-b border-augusta-800 pb-2">
+                        Session 1: Holes 1–6 • Pair Betterball (1.0 Pt per Match)
+                    </h3>`;
+                groups.forEach(g => {
+                    const res = computeMatchFivePoints(g);
+                    const yStr = g.yellow.map(p => `${p.name} (${p.hcp})`).join(" & ");
+                    const gStr = g.green.map(p => `${p.name} (${p.hcp})`).join(" & ");
+                    html += buildKdkMatchRow(`Match ${g.matchNum} • Betterball`, yStr, gStr, res.s1.status);
+                });
+                html += `</div>`;
+            }
+
+            if (activeKdkFilter === "all" || activeKdkFilter === "s2") {
+                html += `<div class="space-y-2.5">
+                    <h3 class="font-crest text-base font-bold text-gold-400 border-b border-augusta-800 pb-2">
+                        Session 2: Holes 7–12 • Crossed Match Play (1.0 Pt per Match)
+                    </h3>`;
+                groups.forEach(g => {
+                    const res = computeMatchFivePoints(g);
+                    html += buildKdkMatchRow(
+                        `Match ${g.matchNum}A • Low Yellow vs High Green`,
+                        `${res.yLow[0].name} (HCP ${res.yLow[0].hcp})`,
+                        `${res.gHigh[0].name} (HCP ${res.gHigh[0].hcp})`,
+                        res.s2a.status
+                    );
+                    html += buildKdkMatchRow(
+                        `Match ${g.matchNum}B • High Yellow vs Low Green`,
+                        `${res.yHigh[0].name} (HCP ${res.yHigh[0].hcp})`,
+                        `${res.gLow[0].name} (HCP ${res.gLow[0].hcp})`,
+                        res.s2b.status
+                    );
+                });
+                html += `</div>`;
+            }
+
+            if (activeKdkFilter === "all" || activeKdkFilter === "s3") {
+                html += `<div class="space-y-2.5">
+                    <h3 class="font-crest text-base font-bold text-gold-400 border-b border-augusta-800 pb-2">
+                        Session 3: Holes 13–18 • Direct Match Play (1.0 Pt per Match)
+                    </h3>`;
+                groups.forEach(g => {
+                    const res = computeMatchFivePoints(g);
+                    html += buildKdkMatchRow(
+                        `Match ${g.matchNum}A • Low Yellow vs Low Green`,
+                        `${res.yLow[0].name} (HCP ${res.yLow[0].hcp})`,
+                        `${res.gLow[0].name} (HCP ${res.gLow[0].hcp})`,
+                        res.s3a.status
+                    );
+                    html += buildKdkMatchRow(
+                        `Match ${g.matchNum}B • High Yellow vs High Green`,
+                        `${res.yHigh[0].name} (HCP ${res.yHigh[0].hcp})`,
+                        `${res.gHigh[0].name} (HCP ${res.gHigh[0].hcp})`,
+                        res.s3b.status
+                    );
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function buildKdkMatchRow(title, yellowName, greenName, statusText) {
+            return `
+                <div class="bg-[#0b130e] border border-augusta-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="space-y-1 flex-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">${title}</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">
+                            <span class="font-bold text-yellow-400"><i class="fa-solid fa-circle text-[7px] mr-1.5"></i>${yellowName}</span>
+                            <span class="font-bold text-emerald-400"><i class="fa-solid fa-circle text-[7px] mr-1.5"></i>${greenName}</span>
+                        </div>
+                    </div>
+                    <span class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-[#142219] border border-gold-500/30 text-gold-400 font-extrabold text-xs whitespace-nowrap">
+                        ${statusText}
+                    </span>
+                </div>
+            `;
+        }
+
+        // ================= TAB 5: ARCHIVES =================
+        function renderArchives() {
+            const btnContainer = document.getElementById("archive-date-buttons");
+            if (!state.archives.some(a => a.id === activeArchiveId) && state.archives.length > 0) {
+                activeArchiveId = state.archives[0].id;
+            }
+
+            btnContainer.innerHTML = state.archives.map(a => {
+                const isSelected = a.id === activeArchiveId;
+                const cls = isSelected
+                    ? "bg-gold-500 text-augusta-950 font-bold shadow"
+                    : "bg-[#0b130e] border border-augusta-700 text-slate-300 font-semibold hover:border-gold-500";
+                return `<button onclick="selectArchive('${a.id}')" class="px-3.5 py-2 rounded-xl text-xs transition ${cls}">${a.date}</button>`;
+            }).join("");
+
+            const arch = state.archives.find(a => a.id === activeArchiveId) || state.archives[0];
+            const detailEl = document.getElementById("archive-detail-view");
+            if (!arch) {
+                detailEl.innerHTML = `<p class="text-xs text-slate-400">No archived tournaments found.</p>`;
+                return;
+            }
+
+            const rows = arch.leaderboard.map(r => {
+                const toParStr = r.toPar === 0 ? "E" : (r.toPar > 0 ? `+${r.toPar}` : `${r.toPar}`);
+                const toParClr = r.toPar < 0 ? "text-red-400" : (r.toPar === 0 ? "text-gold-400" : "text-slate-300");
+                return `
+                    <tr class="hover:bg-augusta-800/30">
+                        <td class="py-2.5 px-3 text-center font-bold text-gold-400">${r.rank}</td>
+                        <td class="py-2.5 px-3 font-bold text-white">${r.name}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-400">${r.hcp}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-400">${r.front9 ?? "-"}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-400">${r.back9 ?? "-"}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-300">${r.gross}</td>
+                        <td class="py-2.5 px-3 text-center font-extrabold text-white">${r.net}</td>
+                        <td class="py-2.5 px-3 text-center font-extrabold ${toParClr}">${toParStr}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            detailEl.innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-[#0b130e] border border-augusta-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-gold-400">${arch.date} • ${arch.course} (Par ${arch.par})</span>
+                            <h3 class="font-crest text-lg sm:text-xl font-bold text-white">${arch.name}</h3>
+                        </div>
+                        <div class="bg-gold-500/15 border border-gold-500/40 px-4 py-2 rounded-xl">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Champion</span>
+                            <span class="font-crest text-sm font-extrabold text-gold-400"><i class="fa-solid fa-trophy mr-1"></i> ${arch.winner}</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-augusta-800">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-[#0b130e] text-slate-400 uppercase text-[11px] font-bold border-b border-augusta-700">
+                                <tr>
+                                    <th class="py-3 px-3 text-center w-12">Pos</th>
+                                    <th class="py-3 px-3">Player</th>
+                                    <th class="py-3 px-3 text-center">HCP</th>
+                                    <th class="py-3 px-3 text-center">F9</th>
+                                    <th class="py-3 px-3 text-center">B9</th>
+                                    <th class="py-3 px-3 text-center">Gross</th>
+                                    <th class="py-3 px-3 text-center">Net</th>
+                                    <th class="py-3 px-3 text-center">To Par</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-augusta-800/70">${rows}</tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectArchive(id) {
+            activeArchiveId = id;
+            renderArchives();
+        }
+
+        // ================= TAB 6: RECORDS & BIOS =================
+        function getAllTimePlayerStats() {
+            const statsMap = {};
+            state.archives.forEach(arch => {
+                arch.leaderboard.forEach(entry => {
+                    if (!statsMap[entry.name]) {
+                        statsMap[entry.name] = {
+                            name: entry.name,
+                            played: 0,
+                            lowestGross: 999,
+                            lowestNet: 999,
+                            highestRank: 999,
+                            wins: 0,
+                            lastHcp: entry.hcp,
+                            appearances: []
+                        };
+                    }
+                    const s = statsMap[entry.name];
+                    s.played++;
+                    if (entry.gross < s.lowestGross) s.lowestGross = entry.gross;
+                    if (entry.net < s.lowestNet) s.lowestNet = entry.net;
+                    if (entry.rank < s.highestRank) s.highestRank = entry.rank;
+                    if (entry.rank === 1) s.wins++;
+                    s.lastHcp = entry.hcp;
+                    s.appearances.push({
+                        date: arch.date,
+                        event: arch.name,
+                        rank: entry.rank,
+                        hcp: entry.hcp,
+                        gross: entry.gross,
+                        net: entry.net,
+                        toPar: entry.toPar
+                    });
+                });
+            });
+
+            return Object.values(statsMap).sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        function formatOrdinal(n) {
+            const s = ["th", "st", "nd", "rd"];
+            const v = n % 100;
+            return n + (s[(v - 20) % 10] || s[v] || s[0]);
+        }
+
+        function renderRecordsAndBios() {
+            const allPlayers = getAllTimePlayerStats();
+
+            let bestNetRecord = { name: "-", val: 999, toPar: 0, date: "" };
+            let bestGrossRecord = { name: "-", val: 999, date: "" };
+            let mostWinsPlayer = [...allPlayers].sort((a, b) => b.wins - a.wins || a.lowestNet - b.lowestNet)[0];
+            let mostAppsPlayer = [...allPlayers].sort((a, b) => b.played - a.played || a.lowestNet - b.lowestNet)[0];
+
+            state.archives.forEach(arch => {
+                arch.leaderboard.forEach(r => {
+                    if (r.net < bestNetRecord.val) bestNetRecord = { name: r.name, val: r.net, toPar: r.toPar, date: arch.date };
+                    if (r.gross < bestGrossRecord.val) bestGrossRecord = { name: r.name, val: r.gross, date: arch.date };
+                });
+            });
+
+            const netToParStr = bestNetRecord.toPar <= 0 ? `${bestNetRecord.toPar}` : `+${bestNetRecord.toPar}`;
+            document.getElementById("records-top-cards").innerHTML = `
+                <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800">
+                    <span class="text-[10px] font-bold uppercase text-gold-400">Lowest 18-Hole Net</span>
+                    <p class="font-crest text-lg font-bold text-white mt-1">${bestNetRecord.name}</p>
+                    <p class="text-xs text-emerald-400 font-semibold">Net ${bestNetRecord.val} (${netToParStr}) • ${bestNetRecord.date}</p>
+                </div>
+                <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800">
+                    <span class="text-[10px] font-bold uppercase text-gold-400">Lowest 18-Hole Gross</span>
+                    <p class="font-crest text-lg font-bold text-white mt-1">${bestGrossRecord.name}</p>
+                    <p class="text-xs text-emerald-400 font-semibold">Gross ${bestGrossRecord.val} • ${bestGrossRecord.date}</p>
+                </div>
+                <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800">
+                    <span class="text-[10px] font-bold uppercase text-gold-400">Tournament Champions</span>
+                    <p class="font-crest text-lg font-bold text-white mt-1">${mostWinsPlayer ? mostWinsPlayer.name : "-"}</p>
+                    <p class="text-xs text-emerald-400 font-semibold">${mostWinsPlayer ? mostWinsPlayer.wins : 0}x Invitational Winner</p>
+                </div>
+                <div class="bg-[#0b130e] p-4 rounded-xl border border-augusta-800">
+                    <span class="text-[10px] font-bold uppercase text-gold-400">Most Appearances</span>
+                    <p class="font-crest text-lg font-bold text-white mt-1">${mostAppsPlayer ? mostAppsPlayer.name : "-"}</p>
+                    <p class="text-xs text-emerald-400 font-semibold">${mostAppsPlayer ? mostAppsPlayer.played : 0} Tournaments Played</p>
+                </div>
+            `;
+
+            const dropdown = document.getElementById("bio-player-dropdown");
+            const prevSelected = dropdown.value;
+            dropdown.innerHTML = allPlayers.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+            if (prevSelected && allPlayers.some(p => p.name === prevSelected)) {
+                dropdown.value = prevSelected;
+            }
+            renderSelectedPlayerBio();
+        }
+
+        function renderSelectedPlayerBio() {
+            const selectedName = document.getElementById("bio-player-dropdown").value;
+            const allPlayers = getAllTimePlayerStats();
+            const player = allPlayers.find(p => p.name === selectedName) || allPlayers[0];
+            const container = document.getElementById("selected-player-bio-card");
+
+            if (!player) {
+                container.innerHTML = `<p class="text-xs text-slate-400">No player records available.</p>`;
+                return;
+            }
+
+            const historyRows = player.appearances.map(app => {
+                const tp = app.toPar === 0 ? "E" : (app.toPar > 0 ? `+${app.toPar}` : `${app.toPar}`);
+                return `
+                    <tr class="border-t border-augusta-800/70">
+                        <td class="py-2.5 px-3 font-semibold text-gold-400">${app.date}</td>
+                        <td class="py-2.5 px-3 text-white font-medium">${app.event}</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-emerald-400">${formatOrdinal(app.rank)}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-400">${app.hcp}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-300">${app.gross}</td>
+                        <td class="py-2.5 px-3 text-center font-extrabold text-white">${app.net} (${tp})</td>
+                    </tr>
+                `;
+            }).join("");
+
+            container.innerHTML = `
+                <div class="bg-[#0b130e] border border-augusta-800 rounded-2xl p-5 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-12 h-12 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 flex items-center justify-center font-crest text-xl font-extrabold">
+                                ${player.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h4 class="font-crest text-xl sm:text-2xl font-bold text-white">${player.name}</h4>
+                                <span class="text-xs text-slate-400">Official JoMybs Invitational Tour Member</span>
+                            </div>
+                        </div>
+                        ${player.wins > 0
+                            ? `<span class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-500/50 text-gold-400 text-xs font-extrabold"><i class="fa-solid fa-trophy mr-1.5"></i>${player.wins}x Champion</span>`
+                            : `<span class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-augusta-900 border border-augusta-700 text-slate-300 text-xs font-semibold">Tour Contender</span>`}
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+                        <div class="bg-[#142219] p-3.5 rounded-xl border border-augusta-800">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Tournaments Played</span>
+                            <span class="font-crest text-2xl font-extrabold text-white mt-1 block">${player.played}</span>
+                        </div>
+                        <div class="bg-[#142219] p-3.5 rounded-xl border border-augusta-800">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Lowest Gross</span>
+                            <span class="font-crest text-2xl font-extrabold text-gold-400 mt-1 block">${player.lowestGross}</span>
+                        </div>
+                        <div class="bg-[#142219] p-3.5 rounded-xl border border-augusta-800">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Lowest Net</span>
+                            <span class="font-crest text-2xl font-extrabold text-emerald-400 mt-1 block">${player.lowestNet}</span>
+                        </div>
+                        <div class="bg-[#142219] p-3.5 rounded-xl border border-augusta-800">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Highest Rank</span>
+                            <span class="font-crest text-2xl font-extrabold text-white mt-1 block">${formatOrdinal(player.highestRank)}</span>
+                        </div>
+                        <div class="bg-[#142219] p-3.5 rounded-xl border border-augusta-800">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Total Wins</span>
+                            <span class="font-crest text-2xl font-extrabold text-gold-400 mt-1 block">${player.wins}</span>
+                        </div>
+                        <div class="bg-[#142219] p-3.5 rounded-xl border border-augusta-800">
+                            <span class="text-[10px] uppercase font-bold text-slate-400 block">Last Handicap</span>
+                            <span class="font-crest text-2xl font-extrabold text-white mt-1 block">${player.lastHcp}</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-augusta-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#142219] text-slate-400 uppercase text-[10px] font-bold">
+                                <tr>
+                                    <th class="py-2.5 px-3">Date</th>
+                                    <th class="py-2.5 px-3">Tournament</th>
+                                    <th class="py-2.5 px-3 text-center">Finish</th>
+                                    <th class="py-2.5 px-3 text-center">HCP</th>
+                                    <th class="py-2.5 px-3 text-center">Gross</th>
+                                    <th class="py-2.5 px-3 text-center">Net</th>
+                                </tr>
+                            </thead>
+                            <tbody>${historyRows}</tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ================= TAB 7: MEDIA =================
+        function handleMediaUpload() {
+            const fileInput = document.getElementById("media-file-input");
+            const captionInput = document.getElementById("media-caption-input");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showToast("Please choose a photo or video file first.");
+                return;
+            }
+
+            const isVideo = file.type.startsWith("video/");
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                state.media.unshift({
+                    id: "m-" + Date.now(),
+                    type: isVideo ? "video" : "image",
+                    url: e.target.result,
+                    caption: captionInput.value.trim() || `${state.meta.title} Highlight`
+                });
+                fileInput.value = "";
+                captionInput.value = "";
+                persistState();
+                renderMediaGallery();
+                showToast(isVideo ? "Video added to gallery!" : "Photo added to gallery!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteMediaItem(id) {
+            state.media = state.media.filter(m => m.id !== id);
+            persistState();
+            renderMediaGallery();
+            showToast("Media item removed.");
+        }
+
+        function renderMediaGallery() {
+            const grid = document.getElementById("media-gallery-grid");
+            if (state.media.length === 0) {
+                grid.innerHTML = `<div class="col-span-3 p-6 text-center text-xs text-slate-400">No photos or videos uploaded yet.</div>`;
+                return;
+            }
+
+            grid.innerHTML = state.media.map(item => `
+                <div class="bg-[#0b130e] border border-augusta-800 rounded-xl overflow-hidden flex flex-col justify-between">
+                    <div class="aspect-video bg-black flex items-center justify-center overflow-hidden">
+                        ${item.type === "video"
+                            ? `<video src="${item.url}" controls class="w-full h-full object-cover"></video>`
+                            : `<img src="${item.url}" alt="Tournament Media" class="w-full h-full object-cover">`}
+                    </div>
+                    <div class="p-3 flex items-center justify-between gap-2">
+                        <p class="text-xs font-semibold text-slate-200 truncate">${item.caption}</p>
+                        <button onclick="deleteMediaItem('${item.id}')" class="text-slate-500 hover:text-red-400 text-xs px-1.5" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ================= TAB 8: ADMIN / SETUP & MANUAL PAST UPLOAD =================
+        function verifyAdminPin() {
+            const pin = document.getElementById("admin-pin-input").value.trim();
+            const err = document.getElementById("admin-pin-err");
+            if (pin === "1818") {
+                isAdminUnlocked = true;
+                err.classList.add("hidden");
+                document.getElementById("admin-pin-gate").classList.add("hidden");
+                document.getElementById("admin-workspace").classList.remove("hidden");
+                const badge = document.getElementById("admin-active-badge");
+                badge.classList.remove("hidden");
+                badge.classList.add("inline-flex");
+                updateAuthUI();
+                renderAdminSetup();
+                showToast("Organizer Setup Suite Unlocked!");
+            } else {
+                err.classList.remove("hidden");
+            }
+        }
+
+        function lockAdminWorkspace() {
+            isAdminUnlocked = false;
+            document.getElementById("admin-pin-input").value = "";
+            document.getElementById("admin-pin-gate").classList.remove("hidden");
+            document.getElementById("admin-workspace").classList.add("hidden");
+            document.getElementById("admin-active-badge").classList.add("hidden");
+            document.getElementById("admin-active-badge").classList.remove("inline-flex");
+            updateAuthUI();
+        }
+        }
+
+        function lockAdminWorkspace() {
+            isAdminUnlocked = false;
+            document.getElementById("admin-pin-input").value = "";
+            document.getElementById("admin-pin-gate").classList.remove("hidden");
+            document.getElementById("admin-workspace").classList.add("hidden");
+            document.getElementById("admin-active-badge").classList.add("hidden");
+            document.getElementById("admin-active-badge").classList.remove("inline-flex");
+        }
+
+        function toggleCustomInput(selectId, inputId) {
+            const sel = document.getElementById(selectId);
+            const inp = document.getElementById(inputId);
+            if (sel.value === "__CUSTOM__") {
+                inp.classList.remove("hidden");
+                inp.focus();
+            } else {
+                inp.classList.add("hidden");
+            }
+        }
+
+        function renderAdminSetup() {
+            const titleSel = document.getElementById("setup-title-select");
+            const titleCustom = document.getElementById("setup-title-custom");
+            if ([...titleSel.options].some(o => o.value === state.meta.title)) {
+                titleSel.value = state.meta.title;
+                titleCustom.classList.add("hidden");
+            } else {
+                titleSel.value = "__CUSTOM__";
+                titleCustom.value = state.meta.title;
+                titleCustom.classList.remove("hidden");
+            }
+
+            const venueSel = document.getElementById("setup-venue-select");
+            const venueCustom = document.getElementById("setup-venue-custom");
+            if ([...venueSel.options].some(o => o.value === state.meta.venue)) {
+                venueSel.value = state.meta.venue;
+                venueCustom.classList.add("hidden");
+            } else {
+                venueSel.value = "__CUSTOM__";
+                venueCustom.value = state.meta.venue;
+                venueCustom.classList.remove("hidden");
+            }
+
+            document.getElementById("setup-date-input").value = state.meta.date || "2026-10-25";
+            document.getElementById("setup-fieldsize-select").value = String(state.meta.fieldSize || 20);
+            document.getElementById("setup-holes-select").value = String(state.meta.numHoles || 18);
+
+            renderCourseSetupGrid();
+
+            const hcpSel = document.getElementById("setup-hcp-select");
+            if (hcpSel.options.length === 0) {
+                let hOpts = "";
+                for (let i = 0; i <= 54; i++) {
+                    hOpts += `<option value="${i}" ${i === 18 ? "selected" : ""}>HCP ${i}</option>`;
+                }
+                hcpSel.innerHTML = hOpts;
+            }
+
+            const histPlayers = getAllTimePlayerStats();
+            const pSel = document.getElementById("setup-player-dropdown");
+            const pastPSel = document.getElementById("past-player-dropdown");
+
+            let pOpts = `<option value="__NEW__">+ Create New Player...</option>`;
+            histPlayers.forEach(p => {
+                pOpts += `<option value="${p.name}" data-hcp="${p.lastHcp}">${p.name} (Last HCP: ${p.lastHcp})</option>`;
+            });
+
+            pSel.innerHTML = pOpts;
+            pastPSel.innerHTML = pOpts;
+
+            if (histPlayers.length > 0) {
+                pSel.value = histPlayers[0].name;
+                pastPSel.value = histPlayers[0].name;
+            }
+            handleSetupPlayerSelectChange();
+            handlePastPlayerSelectChange();
+
+            updateMatchDropdownOptions();
+            renderSetupRosterTable();
+
+            // Render Past Tournament Manual Section
+            renderPastCourseHolesGrid();
+            renderPastStagedTable();
+        }
+
+        function handleSetupDropdown(type) {
+            if (type === "title") {
+                const sel = document.getElementById("setup-title-select");
+                const cust = document.getElementById("setup-title-custom");
+                if (sel.value === "__CUSTOM__") {
+                    cust.classList.remove("hidden");
+                    cust.focus();
+                } else {
+                    cust.classList.add("hidden");
+                    syncSetupMeta();
+                }
+            } else if (type === "venue") {
+                const sel = document.getElementById("setup-venue-select");
+                const cust = document.getElementById("setup-venue-custom");
+                if (sel.value === "__CUSTOM__") {
+                    cust.classList.remove("hidden");
+                    cust.focus();
+                } else {
+                    cust.classList.add("hidden");
+                    syncSetupMeta();
+                }
+            }
+        }
+
+        function syncSetupMeta() {
+            const titleSel = document.getElementById("setup-title-select");
+            const venueSel = document.getElementById("setup-venue-select");
+            state.meta.title = titleSel.value === "__CUSTOM__"
+                ? (document.getElementById("setup-title-custom").value.trim() || "JoMybs Invitational")
+                : titleSel.value;
+            state.meta.venue = venueSel.value === "__CUSTOM__"
+                ? (document.getElementById("setup-venue-custom").value.trim() || "Cullinan Golf Club")
+                : venueSel.value;
+            state.meta.date = document.getElementById("setup-date-input").value || "2026-10-25";
+            state.meta.fieldSize = parseInt(document.getElementById("setup-fieldsize-select").value, 10) || 20;
+
+            updateMatchDropdownOptions();
+            updateHeaderBranding();
+            persistState();
+            showToast("Tournament settings updated!");
+        }
+
+        function handleHolesCountChange() {
+            state.meta.numHoles = parseInt(document.getElementById("setup-holes-select").value, 10) || 18;
+            persistState();
+            renderCourseSetupGrid();
+            showToast(`Course configured for ${state.meta.numHoles} holes.`);
+        }
+
+        function renderCourseSetupGrid() {
+            const numHoles = parseInt(state.meta.numHoles, 10) || 18;
+            const totalPar = state.meta.pars.slice(0, numHoles).reduce((a, b) => a + (parseInt(b, 10) || 4), 0);
+            document.getElementById("setup-total-par-badge").innerText = `Total Course Par: ${totalPar}`;
+
+            const grid = document.getElementById("setup-course-holes-grid");
+            let html = "";
+            for (let h = 0; h < numHoles; h++) {
+                const curPar = parseInt(state.meta.pars[h], 10) || 4;
+                const curSi = parseInt(state.meta.sis[h], 10) || (h + 1);
+
+                let siOpts = "";
+                for (let s = 1; s <= 18; s++) {
+                    siOpts += `<option value="${s}" ${curSi === s ? "selected" : ""}>SI ${s}</option>`;
+                }
+
+                html += `
+                    <div class="bg-[#142219] border border-augusta-800 rounded-lg p-2 text-center space-y-1">
+                        <span class="text-[10px] font-extrabold text-gold-400 block">Hole ${h + 1}</span>
+                        <select onchange="updateHoleSetup(${h}, 'par', this.value)" class="w-full bg-[#0b130e] border border-augusta-700 rounded px-1 py-0.5 text-[11px] text-white font-bold outline-none">
+                            <option value="3" ${curPar === 3 ? "selected" : ""}>Par 3</option>
+                            <option value="4" ${curPar === 4 ? "selected" : ""}>Par 4</option>
+                            <option value="5" ${curPar === 5 ? "selected" : ""}>Par 5</option>
+                        </select>
+                        <select onchange="updateHoleSetup(${h}, 'si', this.value)" class="w-full bg-[#0b130e] border border-augusta-700 rounded px-1 py-0.5 text-[10px] text-slate-300 font-semibold outline-none">
+                            ${siOpts}
+                        </select>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function updateHoleSetup(holeIdx, field, val) {
+            if (field === "par") state.meta.pars[holeIdx] = parseInt(val, 10) || 4;
+            if (field === "si") state.meta.sis[holeIdx] = parseInt(val, 10) || (holeIdx + 1);
+            persistState();
+            renderCourseSetupGrid();
+        }
+
+        function updateMatchDropdownOptions() {
+            const numMatches = Math.max(1, Math.floor((parseInt(state.meta.fieldSize, 10) || 20) / 4));
+            const sel = document.getElementById("setup-match-select");
+            const cur = sel.value;
+            let opts = "";
+            for (let m = 1; m <= numMatches; m++) {
+                opts += `<option value="${m}">Match ${m}</option>`;
+            }
+            sel.innerHTML = opts;
+            if (cur && parseInt(cur, 10) <= numMatches) sel.value = cur;
+        }
+
+        function handleSetupPlayerSelectChange() {
+            const sel = document.getElementById("setup-player-dropdown");
+            const newInp = document.getElementById("setup-new-player-input");
+            const hcpSel = document.getElementById("setup-hcp-select");
+
+            if (sel.value === "__NEW__") {
+                newInp.classList.remove("hidden");
+                newInp.focus();
+                hcpSel.value = "18";
+            } else {
+                newInp.classList.add("hidden");
+                const opt = sel.options[sel.selectedIndex];
+                const lastHcp = opt ? opt.getAttribute("data-hcp") : "18";
+                hcpSel.value = lastHcp || "18";
+            }
+        }
+
+        function startFreshTournamentTemplate() {
+            state.players = [];
+            state.meta.date = new Date().toISOString().split("T")[0];
+            persistState();
+            renderAdminSetup();
+            showToast("Blank tournament created! Add players and assign matches below.");
+        }
+
+        function addPlayerToTournament() {
+            const sel = document.getElementById("setup-player-dropdown");
+            const newName = document.getElementById("setup-new-player-input").value.trim();
+            const hcp = parseInt(document.getElementById("setup-hcp-select").value, 10) || 0;
+            const team = document.getElementById("setup-team-select").value;
+            const matchNum = parseInt(document.getElementById("setup-match-select").value, 10) || 1;
+
+            const name = sel.value === "__NEW__" ? newName : sel.value;
+            if (!name) {
+                showToast("Please enter a player name.");
+                return;
+            }
+            if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                showToast(`${name} is already added to this tournament.`);
+                return;
+            }
+
+            state.players.push({
+                id: "p-" + Date.now() + "-" + Math.floor(Math.random() * 999),
+                name,
+                hcp,
+                team,
+                match: matchNum,
+                scores: Array(18).fill(null)
+            });
+
+            if (sel.value === "__NEW__") {
+                document.getElementById("setup-new-player-input").value = "";
+            }
+
+            persistState();
+            renderSetupRosterTable();
+            showToast(`Added ${name} (HCP ${hcp}) to ${team} Team • Match ${matchNum}!`);
+        }
+
+        function updateActivePlayerProp(id, prop, val) {
+            const p = state.players.find(pl => pl.id === id);
+            if (!p) return;
+            if (prop === "hcp") p.hcp = parseInt(val, 10) || 0;
+            if (prop === "team") p.team = val;
+            if (prop === "match") p.match = parseInt(val, 10) || 1;
+            persistState();
+            renderSetupRosterTable();
+            showToast(`Updated ${p.name}!`);
+        }
+
+        function removeActivePlayer(id) {
+            const p = state.players.find(pl => pl.id === id);
+            state.players = state.players.filter(pl => pl.id !== id);
+            persistState();
+            renderSetupRosterTable();
+            if (p) showToast(`Removed ${p.name}.`);
+        }
+
+        function renderSetupRosterTable() {
+            const tbody = document.getElementById("setup-roster-tbody");
+            if (state.players.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">No players added yet. Select a returning or new player above to build your matches.</td></tr>`;
+                return;
+            }
+
+            const numMatches = Math.max(1, Math.floor((parseInt(state.meta.fieldSize, 10) || 20) / 4));
+            const sorted = [...state.players].sort((a, b) => a.match - b.match || a.team.localeCompare(b.team));
+
+            tbody.innerHTML = sorted.map(p => {
+                let hcpOpts = "";
+                for (let h = 0; h <= 54; h++) {
+                    hcpOpts += `<option value="${h}" ${p.hcp === h ? "selected" : ""}>${h}</option>`;
+                }
+
+                let mOpts = "";
+                for (let m = 1; m <= Math.max(numMatches, p.match); m++) {
+                    mOpts += `<option value="${m}" ${p.match === m ? "selected" : ""}>Match ${m}</option>`;
+                }
+
+                const teamCls = p.team === "Yellow"
+                    ? "bg-yellow-950/60 border-yellow-500/50 text-yellow-400"
+                    : "bg-emerald-950/60 border-emerald-500/50 text-emerald-400";
+
+                return `
+                    <tr class="hover:bg-augusta-800/30">
+                        <td class="py-2.5 px-3 font-bold text-white">${p.name}</td>
+                        <td class="py-2.5 px-3">
+                            <select onchange="updateActivePlayerProp('${p.id}', 'hcp', this.value)" class="bg-[#0b130e] border border-augusta-700 rounded-lg px-2 py-1 text-gold-400 font-bold outline-none">
+                                ${hcpOpts}
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <select onchange="updateActivePlayerProp('${p.id}', 'team', this.value)" class="rounded-lg px-2.5 py-1 font-bold border outline-none ${teamCls}">
+                                <option value="Yellow" ${p.team === "Yellow" ? "selected" : ""}>Yellow Team</option>
+                                <option value="Green" ${p.team === "Green" ? "selected" : ""}>Green Team</option>
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <select onchange="updateActivePlayerProp('${p.id}', 'match', this.value)" class="bg-[#0b130e] border border-augusta-700 rounded-lg px-2.5 py-1 text-slate-200 font-semibold outline-none">
+                                ${mOpts}
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-3 text-center">
+                            <button onclick="removeActivePlayer('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-950/60 hover:bg-red-900/70 text-red-400 text-xs font-bold">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function completeAndArchiveTournament() {
+            if (state.players.length === 0) {
+                showToast("Add players and enter scores before saving to archives.");
+                return;
+            }
+
+            const numHoles = parseInt(state.meta.numHoles, 10) || 18;
+            const totalPar = state.meta.pars.slice(0, numHoles).reduce((a, b) => a + (parseInt(b, 10) || 4), 0);
+
+            const computed = state.players.map(p => {
+                let f9 = 0;
+                let b9 = 0;
+                let gross = 0;
+                let net = 0;
+
+                for (let h = 0; h < numHoles; h++) {
+                    const fallbackPar = parseInt(state.meta.pars[h], 10) || 4;
+                    const g = (p.scores[h] !== null && p.scores[h] !== "" && p.scores[h] !== undefined)
+                        ? parseInt(p.scores[h], 10)
+                        : fallbackPar;
+                    if (h < 9) f9 += g;
+                    else b9 += g;
+                    gross += g;
+                    net += getNetForHole(g, p.hcp, h);
+                }
+
+                return {
+                    name: p.name,
+                    hcp: p.hcp,
+                    front9: f9,
+                    back9: numHoles === 18 ? b9 : 0,
+                    gross,
+                    net,
+                    toPar: net - totalPar
+                };
+            }).sort((a, b) => a.net - b.net || a.gross - b.gross);
+
+            const rankedLeaderboard = computed.map((entry, idx) => ({
+                rank: idx + 1,
+                ...entry
+            }));
+
+            const rawDate = state.meta.date || "2026-10-25";
+            const dParts = rawDate.split("-");
+            const formattedDate = dParts.length === 3 ? `${dParts[2]}/${dParts[1]}/${dParts[0]}` : rawDate;
+
+            const archiveEntry = {
+                id: "arch-" + Date.now(),
+                date: formattedDate,
+                name: state.meta.title,
+                course: state.meta.venue,
+                par: totalPar,
+                winner: rankedLeaderboard[0].name,
+                leaderboard: rankedLeaderboard
+            };
+
+            state.archives.push(archiveEntry);
+            activeArchiveId = archiveEntry.id;
+            persistState();
+
+            renderArchives();
+            renderRecordsAndBios();
+            showToast(`"${state.meta.title}" (${formattedDate}) saved to Archives & Records!`);
+            switchTab("archives");
+        }
+
+        // ================= MANUAL PAST TOURNAMENT UPLOADER =================
+        function renderPastCourseHolesGrid() {
+            const numHoles = parseInt(document.getElementById("past-holes-select").value, 10) || 18;
+            const totalPar = pastPars.slice(0, numHoles).reduce((a, b) => a + (parseInt(b, 10) || 4), 0);
+            document.getElementById("past-total-par-badge").innerText = `Calculated Par: ${totalPar}`;
+
+            const parSel = document.getElementById("past-par-select");
+            if (![...parSel.options].some(o => parseInt(o.value, 10) === totalPar)) {
+                const opt = document.createElement("option");
+                opt.value = totalPar;
+                opt.text = `Par ${totalPar}`;
+                parSel.add(opt);
+            }
+            parSel.value = String(totalPar);
+
+            const grid = document.getElementById("past-course-holes-grid");
+            let html = "";
+            for (let h = 0; h < numHoles; h++) {
+                const pVal = parseInt(pastPars[h], 10) || 4;
+                const sVal = parseInt(pastSis[h], 10) || (h + 1);
+
+                let sOpts = "";
+                for (let s = 1; s <= 18; s++) {
+                    sOpts += `<option value="${s}" ${sVal === s ? "selected" : ""}>SI ${s}</option>`;
+                }
+
+                html += `
+                    <div class="bg-[#142219] border border-augusta-800 rounded-lg p-2 text-center space-y-1">
+                        <span class="text-[10px] font-extrabold text-gold-400 block">Hole ${h + 1}</span>
+                        <select onchange="updatePastHole(${h}, 'par', this.value)" class="w-full bg-[#0b130e] border border-augusta-700 rounded px-1 py-0.5 text-[11px] text-white font-bold outline-none">
+                            <option value="3" ${pVal === 3 ? "selected" : ""}>Par 3</option>
+                            <option value="4" ${pVal === 4 ? "selected" : ""}>Par 4</option>
+                            <option value="5" ${pVal === 5 ? "selected" : ""}>Par 5</option>
+                        </select>
+                        <select onchange="updatePastHole(${h}, 'si', this.value)" class="w-full bg-[#0b130e] border border-augusta-700 rounded px-1 py-0.5 text-[10px] text-slate-300 font-semibold outline-none">
+                            ${sOpts}
+                        </select>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function updatePastHole(holeIdx, field, val) {
+            if (field === "par") pastPars[holeIdx] = parseInt(val, 10) || 4;
+            if (field === "si") pastSis[holeIdx] = parseInt(val, 10) || (holeIdx + 1);
+            renderPastCourseHolesGrid();
+        }
+
+        function handlePastPlayerSelectChange() {
+            const sel = document.getElementById("past-player-dropdown");
+            const newInp = document.getElementById("past-new-player-input");
+            const hcpInp = document.getElementById("past-hcp-input");
+
+            if (sel.value === "__NEW__") {
+                newInp.classList.remove("hidden");
+                newInp.focus();
+                hcpInp.value = 18;
+            } else {
+                newInp.classList.add("hidden");
+                const opt = sel.options[sel.selectedIndex];
+                const lastHcp = opt ? parseInt(opt.getAttribute("data-hcp"), 10) : 18;
+                hcpInp.value = isNaN(lastHcp) ? 18 : lastHcp;
+            }
+            autoCalcPastNet();
+        }
+
+        function autoCalcPastNet() {
+            const hcp = parseInt(document.getElementById("past-hcp-input").value, 10) || 0;
+            const gross = parseInt(document.getElementById("past-gross-input").value, 10) || 0;
+            if (gross > 0) {
+                document.getElementById("past-net-input").value = Math.max(30, gross - hcp);
+            }
+        }
+
+        function addPastTournamentPlayerRow() {
+            const sel = document.getElementById("past-player-dropdown");
+            const newName = document.getElementById("past-new-player-input").value.trim();
+            const name = sel.value === "__NEW__" ? newName : sel.value;
+
+            if (!name) {
+                showToast("Please select or enter a player name for the past tournament.");
+                return;
+            }
+
+            const hcp = parseInt(document.getElementById("past-hcp-input").value, 10) || 0;
+            const gross = parseInt(document.getElementById("past-gross-input").value, 10) || 85;
+            const netRaw = document.getElementById("past-net-input").value;
+            const net = netRaw !== "" ? (parseInt(netRaw, 10) || (gross - hcp)) : (gross - hcp);
+            const team = document.getElementById("past-team-select").value;
+            const matchNum = parseInt(document.getElementById("past-match-select").value, 10) || 1;
+
+            pastStagedPlayers.push({
+                id: "past-" + Date.now() + "-" + Math.floor(Math.random() * 999),
+                name,
+                hcp,
+                gross,
+                net,
+                team,
+                match: matchNum
+            });
+
+            if (sel.value === "__NEW__") {
+                document.getElementById("past-new-player-input").value = "";
+            }
+            renderPastStagedTable();
+            showToast(`Added ${name} to past tournament entry.`);
+        }
+
+        function removePastStagedRow(id) {
+            pastStagedPlayers = pastStagedPlayers.filter(r => r.id !== id);
+            renderPastStagedTable();
+        }
+
+        function renderPastStagedTable() {
+            const tbody = document.getElementById("past-staged-tbody");
+            if (pastStagedPlayers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">No players added yet to this past tournament upload.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = pastStagedPlayers.map(p => {
+                const teamBadge = p.team === "Yellow"
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellow-950 text-yellow-400 border border-yellow-500/40">Yellow</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-500/40">Green</span>`;
+
+                return `
+                    <tr class="hover:bg-augusta-800/30">
+                        <td class="py-2 px-3 font-bold text-white">${p.name}</td>
+                        <td class="py-2 px-3 text-center">${teamBadge}</td>
+                        <td class="py-2 px-3 text-center text-slate-300">4-Ball ${p.match}</td>
+                        <td class="py-2 px-3 text-center text-gold-400 font-bold">${p.hcp}</td>
+                        <td class="py-2 px-3 text-center text-slate-200">${p.gross}</td>
+                        <td class="py-2 px-3 text-center text-emerald-400 font-extrabold">${p.net}</td>
+                        <td class="py-2 px-3 text-center">
+                            <button onclick="removePastStagedRow('${p.id}')" class="text-slate-400 hover:text-red-400 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function clearManualPastForm() {
+            pastPars = [...DEFAULT_PARS];
+            pastSis = [...DEFAULT_SIS];
+            pastStagedPlayers = [];
+            renderPastCourseHolesGrid();
+            renderPastStagedTable();
+            showToast("Manual past tournament form reset.");
+        }
+
+        function publishManualPastTournament() {
+            if (pastStagedPlayers.length === 0) {
+                showToast("Please add at least one player result before publishing.");
+                return;
+            }
+
+            const titleSel = document.getElementById("past-title-select");
+            const venueSel = document.getElementById("past-venue-select");
+            const title = titleSel.value === "__CUSTOM__"
+                ? (document.getElementById("past-title-custom").value.trim() || "JoMybs Invitational")
+                : titleSel.value;
+            const venue = venueSel.value === "__CUSTOM__"
+                ? (document.getElementById("past-venue-custom").value.trim() || "Cullinan Golf Club")
+                : venueSel.value;
+
+            const rawDate = document.getElementById("past-date-input").value || "2024-05-12";
+            const parts = rawDate.split("-");
+            const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : rawDate;
+
+            const numHoles = parseInt(document.getElementById("past-holes-select").value, 10) || 18;
+            const par = parseInt(document.getElementById("past-par-select").value, 10)
+                || pastPars.slice(0, numHoles).reduce((a, b) => a + (parseInt(b, 10) || 4), 0);
+
+            const sorted = [...pastStagedPlayers]
+                .sort((a, b) => a.net - b.net || a.gross - b.gross)
+                .map((p, idx) => {
+                    const front9 = Math.round(p.gross * 0.49);
+                    const back9 = numHoles === 18 ? (p.gross - front9) : 0;
+                    return {
+                        rank: idx + 1,
+                        name: p.name,
+                        hcp: p.hcp,
+                        front9,
+                        back9,
+                        gross: p.gross,
+                        net: p.net,
+                        toPar: p.net - par
+                    };
+                });
+
+            const archiveEntry = {
+                id: "past-" + Date.now(),
+                date: formattedDate,
+                name: title,
+                course: venue,
+                par,
+                winner: sorted[0].name,
+                leaderboard: sorted
+            };
+
+            state.archives.push(archiveEntry);
+            activeArchiveId = archiveEntry.id;
+            persistState();
+
+            pastStagedPlayers = [];
+            renderPastStagedTable();
+            renderArchives();
+            renderRecordsAndBios();
+
+            showToast(`Past tournament "${title}" (${formattedDate}) published to Archives & Records!`);
+            switchTab("archives");
+        }
+
+        // ================= INITIALIZE APP =================
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("header-logo-container").innerHTML = getCrestSVG("hdr-crest");
+            document.getElementById("home-hero-logo-container").innerHTML = getCrestSVG("hero-crest");
+            updateHeaderBranding();
+            renderHome();
+            populateScorecardMatchDropdown();
+            renderScorecard();
+            renderLeaderboard();
+            renderKdkCup();
+            renderArchives();
+            renderRecordsAndBios();
+            renderMediaGallery();
+            updateAuthUI();
+        });
+    </script>
+
+    <!-- =========================================================
+         FIREBASE REAL-TIME CLOUD SYNC & AUTHENTICATION (v11.6.1)
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot,
+            collection
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "jomybs-invitational";
+        cloudAppId = appId;
+
+        let firebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== "undefined" && __firebase_config) {
+                firebaseConfig = typeof __firebase_config === "string"
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+            }
+        } catch (err) {
+            console.warn("Invalid Firebase config:", err);
+        }
+
+        let unsubscribeTournament = null;
+        let isApplyingRemoteUpdate = false;
+
+        function startFirestoreListener(user) {
+            if (!user || !fbDb) return;
+            if (unsubscribeTournament) unsubscribeTournament();
+
+            const stateDocRef = doc(fbDb, "artifacts", appId, "public", "data", "tournament", "live_state");
+            unsubscribeTournament = onSnapshot(
+                stateDocRef,
+                (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data && data.payload) {
+                            try {
+                                const parsed = JSON.parse(data.payload);
+                                if (parsed && parsed.meta && Array.isArray(parsed.players) && Array.isArray(parsed.archives)) {
+                                    isApplyingRemoteUpdate = true;
+                                    state = parsed;
+                                    refreshActiveView();
+                                    isApplyingRemoteUpdate = false;
+                                }
+                            } catch (parseErr) {
+                                console.error("Error parsing cloud state:", parseErr);
+                            }
+                        }
+                        setCloudSyncStatus("Cloud Live", "bg-emerald-400");
+                    } else {
+                        // Seed initial tournament state to Firestore once
+                        window._pushCloudState(state);
+                        setCloudSyncStatus("Cloud Live", "bg-emerald-400");
+                    }
+                },
+                (error) => {
+                    console.error("Firestore onSnapshot error:", error);
+                    setCloudSyncStatus("Offline / Local", "bg-amber-400");
+                }
+            );
+        }
+
+        window._pushCloudState = async function (nextState) {
+            if (isApplyingRemoteUpdate || !fbDb || !currentUser) return;
+            try {
+                const stateDocRef = doc(fbDb, "artifacts", appId, "public", "data", "tournament", "live_state");
+                await setDoc(stateDocRef, {
+                    payload: JSON.stringify(nextState),
+                    updatedAt: Date.now(),
+                    updatedBy: currentUser.email || currentUser.uid
+                });
+                setCloudSyncStatus("Cloud Synced", "bg-emerald-400");
+            } catch (err) {
+                console.error("Cloud save failed:", err);
+                setCloudSyncStatus("Sync Error", "bg-red-400");
+            }
+        };
+
+        // Auth Handlers exposed to window for buttons
+        window.handleEmailSignIn = async function () {
+            if (!fbAuth) return showToast("Firebase Auth not configured in this environment.");
+            const email = document.getElementById("auth-email-input").value.trim();
+            const password = document.getElementById("auth-password-input").value;
+            const errEl = document.getElementById("auth-error-msg");
+            errEl.classList.add("hidden");
+            try {
+                const cred = await signInWithEmailAndPassword(fbAuth, email, password);
+                currentUser = cred.user;
+                updateAuthUI();
+                startFirestoreListener(currentUser);
+                closeAuthModal();
+                showToast(`Welcome back, ${currentUser.email}!`);
+            } catch (err) {
+                errEl.innerText = err.message;
+                errEl.classList.remove("hidden");
+            }
+        };
+
+        window.handleEmailSignUp = async function () {
+            if (!fbAuth) return showToast("Firebase Auth not configured in this environment.");
+            const email = document.getElementById("auth-email-input").value.trim();
+            const password = document.getElementById("auth-password-input").value;
+            const errEl = document.getElementById("auth-error-msg");
+            errEl.classList.add("hidden");
+            try {
+                const cred = await createUserWithEmailAndPassword(fbAuth, email, password);
+                currentUser = cred.user;
+                updateAuthUI();
+                startFirestoreListener(currentUser);
+                closeAuthModal();
+                showToast(`Account created for ${currentUser.email}!`);
+            } catch (err) {
+                errEl.innerText = err.message;
+                errEl.classList.remove("hidden");
+            }
+        };
+
+        window.handleGoogleSignIn = async function () {
+            if (!fbAuth) return showToast("Firebase Auth not configured in this environment.");
+            const errEl = document.getElementById("auth-error-msg");
+            errEl.classList.add("hidden");
+            try {
+                const provider = new GoogleAuthProvider();
+                const cred = await signInWithPopup(fbAuth, provider);
+                currentUser = cred.user;
+                updateAuthUI();
+                startFirestoreListener(currentUser);
+                closeAuthModal();
+                showToast(`Signed in as ${currentUser.displayName || currentUser.email}!`);
+            } catch (err) {
+                errEl.innerText = err.message;
+                errEl.classList.remove("hidden");
+            }
+        };
+
+        window.handleSignOut = async function () {
+            if (!fbAuth) return;
+            try {
+                await signOut(fbAuth);
+                await signInAnonymously(fbAuth);
+                showToast("Signed out.");
+            } catch (err) {
+                console.error("Sign out error:", err);
+            }
+        };
+
+        async function bootstrapFirebase() {
+            if (!firebaseConfig) {
+                setCloudSyncStatus("Local Mode", "bg-amber-400");
+                return;
+            }
+            try {
+                fbApp = initializeApp(firebaseConfig);
+                fbAuth = getAuth(fbApp);
+                fbDb = getFirestore(fbApp);
+                fbSync.enabled = true;
+
+                // Authenticate BEFORE any Firestore listener/query
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(fbAuth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(fbAuth);
+                }
+
+                currentUser = fbAuth.currentUser;
+                updateAuthUI();
+                startFirestoreListener(currentUser);
+
+                onAuthStateChanged(fbAuth, (user) => {
+                    currentUser = user;
+                    updateAuthUI();
+                    if (user) {
+                        startFirestoreListener(user);
+                    }
+                });
+            } catch (err) {
+                console.error("Firebase initialization failed:", err);
+                setCloudSyncStatus("Offline", "bg-red-400");
+            }
+        }
+
+        bootstrapFirebase();
+    </script>
+</body>
+</html>
