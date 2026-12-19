@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#0b130e]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b130e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>JoMybs Invitational & KDK Cup</title>
+    <!-- Tailwind CSS -->
+    <script src="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flinkprotect.cudasvc.com%2Furl%3Fa%3Dhttps%253a%252f%252fcdn.tailwindcss.com%26c%3DE%2C1%2C3TQcvV56F1S0qfF344OHXYGcQPOR2fq3pKj1Kih-UadtYxvumv6JuFlAHWwni4DGfbAxVIfQP1c0vfRv993EB18Jit_wc7B8m3IF851SjGtyRISVlpXjls-y%26typo%3D1&data=05%7C02%7Cjmyburgh%40surreycricket.com%7C551390dc24e641ee46ba08df5e1e462d%7Cdeb0709a26714e25a194a210f0131958%7C0%7C0%7C639333156263878966%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=ZVQK20Xr2mQIep%2BpWBduO%2B3q16DBTxpuG6EWi7TRaeg%3D&reserved=0"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        augusta: {
+                            950: '#0b130e',
+                            900: '#142219',
+                            800: '#1e3526',
+                            700: '#274632'
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#f5c265',
+                            500: '#e5a93c',
+                            600: '#c88c24',
+                            700: '#9e6b14'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcdnjs.cloudflare.com%2Fajax%2Flibs%2Ffont-awesome%2F6.5.1%2Fcss%2Fall.min.css&data=05%7C02%7Cjmyburgh%40surreycricket.com%7C551390dc24e641ee46ba08df5e1e462d%7Cdeb0709a26714e25a194a210f0131958%7C0%7C0%7C639333156263917962%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=EOkHAmcnm9GkJJDmASDcIKVKSKCrV4DuyPrY6T22I0E%3D&reserved=0">
+    <link href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DCinzel%3Awght%40600%3B700%3B800%26family%3DInter%3Awght%40300%3B400%3B500%3B600%3B700%3B800%26display%3Dswap&data=05%7C02%7Cjmyburgh%40surreycricket.com%7C551390dc24e641ee46ba08df5e1e462d%7Cdeb0709a26714e25a194a210f0131958%7C0%7C0%7C639333156263950301%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=z5x9y63ZX6gqpPI2wij9JH898m%2F%2B9SaM09h%2FMk%2BEano%3D&reserved=0" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b130e;
+            color: #ecf0ed;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-crest { font-family: 'Cinzel', Georgia, serif; }
+        .gold-text-grad {
+            background: linear-gradient(135deg, #fef08a 0%, #e5a93c 55%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-augusta {
+            background-color: #142219;
+            border: 1px solid #1e3526;
+            border-radius: 1rem;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #0b130e; }
+        ::-webkit-scrollbar-thumb { background: #1e3526; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e5a93c; }
+
+        /* Custom Styled Selects */
+        select.augusta-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='https://eur01.safelinks.protection.outlook.com/?url=http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&data=05%7C02%7Cjmyburgh%40surreycricket.com%7C551390dc24e641ee46ba08df5e1e462d%7Cdeb0709a26714e25a194a210f0131958%7C0%7C0%7C639333156263979873%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=8zTEJ2%2FicSlkO0vdYHiS8PbFQ6kExp0KQHl9mOTOD98%3D&reserved=0' viewBox='0 0 24 24' fill='none' stroke='%23e5a93c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 0.85em;
+            padding-right: 1.65rem;
+        }
+        select.hole-score-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='https://eur01.safelinks.protection.outlook.com/?url=http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&data=05%7C02%7Cjmyburgh%40surreycricket.com%7C551390dc24e641ee46ba08df5e1e462d%7Cdeb0709a26714e25a194a210f0131958%7C0%7C0%7C639333156264002662%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=B9Qp2ETaCFn%2FBkqTfkL2IpULMY4Mu3mbqvS2fYlIkV4%3D&reserved=0' viewBox='0 0 24 24' fill='none' stroke='%23e5a93c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.25rem center;
+            background-size: 0.75em;
+            padding-right: 1rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-augusta-950">
+
+    <!-- PERSISTENT STICKY HEADER WITH JOMYBS GOLF CREST -->
+    <header class="bg-gradient-to-r from-[#0b130e] via-[#142219] to-[#0b130e] border-b border-gold-500/30 sticky top-0 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-gold-500 shadow-lg bg-[#0d4a25] flex-shrink-0" id="header-logo-container"></div>
+                <div>
+                    <h1 id="header-tourn-title" class="font-crest font-bold text-sm sm:text-xl tracking-wider text-white uppercase leading-tight">
+                        JoMybs <span class="gold-text-grad">Invitational</span>
+                    </h1>
+                    <p id="header-tourn-sub" class="text-[10px] sm:text-xs text-emerald-400 font-semibold tracking-widest uppercase">
+                        Cullinan Golf Club • The KDK Cup
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <span id="cloud-sync-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-700/50">
+                    <span id="cloud-sync-dot" class="w-2 h-2 mr-1.5 bg-amber-400 rounded-full animate-pulse"></span>
+                    <span id="cloud-sync-text">Connecting...</span>
+                </span>
+                <button onclick="openAuthModal()" id="auth-header-btn" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-[#0b130e] text-gold-400 border border-gold-500/40 hover:bg-gold-500/10 transition">
+                    <i class="fa-solid fa-user-circle mr-1.5"></i>
+                    <span id="auth-header-label">Sign In</span>
+                </button>
+                <span id="admin-active-badge" class="hidden items-center px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40">
+                    <i class="fa-solid fa-unlock-keyhole mr-1"></i> Admin
+                </span>
+            </div>
+        </div>
+
+        <!-- HORIZONTAL SCROLLABLE NAVIGATION TABS (TABS 1 TO 8) -->
+        <nav class="bg-[#0e1912] border-t border-augusta-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto flex space-x-1 px-2 py-1.5 min-w-max">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-gold-500 text-augusta-950 shadow transition">
+                    <i class="fa-solid fa-house"></i><span>Home</span>
+                </button>
+                <button onclick="switchTab('scorecard')" id="nav-scorecard" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-clipboard-list"></i><span>Scorecard</span>
+                </button>
+                <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-ranking-star"></i><span>Leaderboard</span>
+                </button>
+                <button onclick="switchTab('kdk')" id="nav-kdk" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-trophy"></i><span>KDK Cup</span>
+                </button>
+                <button onclick="switchTab('archives')" id="nav-archives" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-box-archive"></i><span>Archives</span>
+                </button>
+                <button onclick="switchTab('records')" id="nav-records" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-id-card"></i><span>Records & Bios</span>
+                </button>
+                <button onclick="switchTab('media')" id="nav-media" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-photo-film"></i><span>Media</span>
+                </button>
+                <button onclick="switchTab('admin')" id="nav-admin" class="nav-tab-item flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-gold-400 hover:bg-augusta-800 transition">
+                    <i class="fa-solid fa-user-shield"></i><span>Admin / Setup</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- TOAST FEEDBACK BANNER -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-300">
+        <div class="bg-[#142219] border-2 border-gold-500 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2.5 text-xs font-bold">
+            <i class="fa-solid fa-circle-check text-gold-400 text-base"></i>
+            <span id="toast-text">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- FIREBASE AUTHENTICATION & ACCOUNT MODAL -->
+    <div id="auth-modal" class="fixed inset-0 z-[60] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-augusta w-full max-w-md p-6 border-2 border-gold-500/50 shadow-2xl space-y-5 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 mx-auto flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h3 class="font-crest text-xl font-bold text-white">Clubhouse Account & Sync</h3>
+                <p class="text-xs text-slate-400">Sign in to sync live scores, leaderboards & KDK Cup standings across all devices.</p>
+            </div>
+
+            <!-- Signed-In View -->
+            <div id="auth-signed-in-panel" class="hidden space-y-4">
+                <div class="bg-[#0b130e] border border-augusta-800 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-semibold">Account</span>
+                        <span id="auth-user-display" class="text-white font-bold truncate max-w-[200px]">Guest</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-semibold">Role</span>
+                        <span id="auth-user-role-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-700/50 font-bold text-[10px]">Player / Spectator</span>
+                    </div>
+                    <div class="pt-2 border-t border-augusta-800">
+                        <span class="text-slate-500 text-[10px] uppercase font-bold block">User ID</span>
+                        <code id="auth-user-id-full" class="text-[10px] text-gold-400 break-all select-all block mt-0.5"></code>
+                    </div>
+                </div>
+                <button onclick="handleSignOut()" class="w-full py-2.5 rounded-xl bg-red-950/70 hover:bg-red-900/70 text-red-300 border border-red-800/60 font-bold text-xs transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Sign Out
+                </button>
+            </div>
+
+            <!-- Sign-In / Sign-Up Form -->
+            <div id="auth-signed-out-panel" class="space-y-4">
+                <div class="space-y-2.5">
+                    <input type="email" id="auth-email-input" placeholder="Email address" class="w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-gold-500">
+                    <input type="password" id="auth-password-input" placeholder="Password (min. 6 characters)" class="w-full bg-[#0b130e] border border-augusta-700 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-gold-500">
+                    <p id="auth-error-msg" class="text-[11px] text-red-400 font-semibold hidden"></p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="handleEmailSignIn()" class="py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-augusta-950 font-bold text-xs transition">
+                            Sign In
+                        </button>
+                        <button onclick="handleEmailSignUp()" class="py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs transition">
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 text-[10px] text-slate-500 uppercase font-bold">
+                    <div class="flex-1 h-px bg-augusta-800"></div>
+                    <span>OR</span>
+                    <div class="flex-1 h-px bg-augusta-800"></div>
+                </div>
+
+                <button onclick="handleGoogleSignIn()" class="w-full py-2.5 rounded-xl bg-[#0b130e] hover:bg-augusta-800 border border-augusta-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-google text-gold-400"></i> Continue with Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+        <!-- TAB 1: HOME -->
+
+
